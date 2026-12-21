@@ -19,6 +19,8 @@ Build a premium, independent photographic wall-art storefront, based on Stuart H
 - Generate a new background when room style, frame type, count or arrangement changes. Do not regenerate a whole furnished room with the owner's art embedded. Explicitly distinguish an illustrative room from the exact artwork sold. Any optimised public preview derivative must be non-generative, approved, and distinct from the untouched source asset. Keep full-resolution originals out of the public repository.
 
 
+- Room backgrounds are an evolving asset library, not a fixed launch catalogue. Do not pre-generate every combination. Provide an authenticated, user-friendly admin workflow to upload new empty-frame PNGs, visually mark frame openings, tag scenes, preview using existing artwork, save as draft and publish or retire scenes without code changes or redeployment. Start with only a small sample library. Preserve existing scene references and the exact artwork source.
+
 ## Workflow and scope
 Read `docs/PROJECT_STATUS.md` and `docs/PRODUCT_SPEC.md` before implementation. Record meaningful milestones, acceptance checks, known limitations and next actions in project status. Distinguish design agreements from proposals and operational launch requirements. Prefer the simplest robust implementation and finish a validated milestone rather than continuously polishing. Keep source control current.
 
