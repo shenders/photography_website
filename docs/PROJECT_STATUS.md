@@ -15,6 +15,8 @@ Launch a responsive boutique photographic wall-art storefront with colour-led an
 
 - Locked mock-up asset workflow: ChatGPT-generated room PNG backgrounds include empty frames/mounts; owner-supplied artwork PNGs are separate, unchanged sources composited into mapped apertures via deterministic website rendering. No generative editing of the actual prints.
 
+- Locked ongoing scene-library workflow: backgrounds are created as needed, uploaded via a private visual editor, mapped to frame apertures, previewed, tagged and published independently of code deployments. Start with a small sample; no exhaustive background design milestone.
+
 ## Current blockers and limitations
 - No website implementation or live services yet.
 - Owner reported registering spectravellerstudio.co.uk via Cloudflare; DNS/hosting connection not verified. Formal trademark clearance not completed; preliminary web search yielded no direct competing photography retailer.
