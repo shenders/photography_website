@@ -25,7 +25,7 @@ Launch a responsive boutique photographic wall-art storefront with colour-led an
 - Repository is public; protect originals and never commit secrets or customer data.
 
 ## Highest-priority next action
-Build the first responsive, non-transactional storefront prototype around the agreed brand and primary colour/collection discovery routes, using an approved sample catalogue or clearly marked placeholders.
+Design phase complete; ready for implementation. Begin the first responsive, non-transactional storefront prototype using the milestone and acceptance checks in [DEVELOPMENT_HANDOVER.md](DEVELOPMENT_HANDOVER.md). Use an approved sample catalogue or clearly marked placeholders.
 
 ## Later / optional
-Private catalogue admin, actual payment/fulfilment integration before sales, room-photo visualisation, automated colour recommendations, additional products. Do not expand scope before a working prototype is reviewed.
+Authenticated persistent catalogue and scene administration and payment/fulfilment integration are later commercial-launch requirements. Custom customer room-photo visualisation, automated colour recommendations and additional products are optional future enhancements. Do not expand scope before a working prototype is reviewed.
