@@ -14,7 +14,7 @@ Colour-led discovery ("Explore the Spectrum") should be a first-class homepage r
 6. Basket and checkout preview with consistent configured items and prices. No live payments or orders during prototype.
 7. Private catalogue administration for publish/hide, upload and metadata, collection membership, prices, featured products and order management; authentication required before any live administration.
 8. About, help/sizing/framing/delivery/returns. Do not invent guarantees or operational details before suppliers are selected.
-9. Mobile-first responsive experience; PWA installability optional. Native app deferred.
+9. Mobile-first responsive website with full desktop/mobile feature parity, search-engine-friendly pages and shareable product/collection URLs. Native apps and PWA installability are out of scope.
 
 ## Proposed technology
 Cloudflare hosting; Cloudflare Pages is the initial proposed storefront hosting route, with Workers, R2 and D1 considered when dynamic features require them. Stripe and print-on-demand fulfilment provider candidates are proposals, not activated services. Start with a low-complexity demo catalogue and local preview. Confirm live architecture, pricing, privacy, payment and fulfilment separately before launch.
