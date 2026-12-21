@@ -9,7 +9,7 @@ Launch a responsive boutique photographic wall-art storefront with colour-led an
 - Visual direction selected: Scandinavian boutique + Modern Explorer.
 - D1 logo direction chosen: wordmark with five muted spectrum strokes. Production adaptation created using outlined Montserrat Regular lettering and transparent SVG/PNG assets; PNG rendered at 3200 × 602 px and inspected. Exact font, spacing, hex colours and dimensions are implementation choices based on the selected concept, subject to owner's visual review.
 - Colour-led curation established as a primary differentiator; preserve original edits and make non-destructive coordinated grades.
-- Cloudflare-based responsive website first; native app deferred.
+- Cloudflare-based responsive website only; native apps and PWA installability explicitly excluded from scope.
 - Agent instructions and proposed product scope recorded.
 
 ## Current blockers and limitations
@@ -23,4 +23,4 @@ Launch a responsive boutique photographic wall-art storefront with colour-led an
 Build the first responsive, non-transactional storefront prototype around the agreed brand and primary colour/collection discovery routes, using an approved sample catalogue or clearly marked placeholders.
 
 ## Later / optional
-Private catalogue admin, actual payment/fulfilment integration before sales, room-photo visualisation, automated colour recommendations, PWA installation, additional products. Do not expand scope before a working prototype is reviewed.
+Private catalogue admin, actual payment/fulfilment integration before sales, room-photo visualisation, automated colour recommendations, additional products. Do not expand scope before a working prototype is reviewed.
