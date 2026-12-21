@@ -1,0 +1,24 @@
+{
+  "palettes": [
+    {"id":"amber","name":"Amber","description":"Golden light, honeyed stone and autumn leaves.","colours":["#d69b42","#bd752e","#9e6d43","#74623d","#e9cfaa"]},
+    {"id":"sage","name":"Sage","description":"Soft greens, quiet landscapes and natural textures.","colours":["#c5c6ae","#9ca78b","#75876b","#4d6658","#d9d8c8"]},
+    {"id":"azure","name":"Azure","description":"Open skies, still water and cool horizons.","colours":["#c1d1d2","#92b1bd","#618c9e","#43687b","#293f54"]},
+    {"id":"terracotta","name":"Terracotta","description":"Sun-warmed clay, dusk and earthy reds.","colours":["#e1ba9f","#c78969","#ad674e","#8b5544","#735549"]},
+    {"id":"slate","name":"Slate","description":"Blue-hour streets, mountain silhouettes and shadow.","colours":["#b6bfc4","#8797a0","#647780","#435763","#303e49"]},
+    {"id":"linen","name":"Linen","description":"Warm neutrals, soft light and pale architectural stone.","colours":["#e8dfd1","#d1c0a9","#b9a48d","#92816e","#766c60"]}
+  ],
+  "prints":[
+    {"id":"golden-woodland","title":"Golden Woodland","location":"England","subject":"Nature","mood":"Warm","orientation":"Landscape","palette":["amber","terracotta"],"image":"/images/art/amber-forest.png","description":"Golden leaves and a quiet woodland path, bringing the warmth of autumn indoors.","colours":["#e7ad45","#b87527","#86632b","#493b27","#302c20"]},
+    {"id":"ochre-arch","title":"Ochre Arch","location":"Portugal","subject":"Architecture","mood":"Warm","orientation":"Portrait","palette":["amber","linen"],"image":"/images/art/amber-arch.png","description":"Architectural symmetry, honeyed stone and a glimpse of blue sky.","colours":["#e7d6bd","#c99338","#b67a3c","#a89e80","#8aa7ba"]},
+    {"id":"last-light","title":"Last Light","location":"Atlantic Coast","subject":"Coast","mood":"Warm","orientation":"Landscape","palette":["amber","terracotta","azure"],"image":"/images/art/amber-coast.png","description":"The last warm light of the day against a soft, blue-grey sea.","colours":["#edbc93","#d08c68","#aa6955","#758594","#374f60"]},
+    {"id":"quiet-hills","title":"Quiet Hills","location":"England","subject":"Nature","mood":"Calm","orientation":"Landscape","palette":["sage","linen"],"image":"/images/art/sage-hills.png","description":"Soft layers of rolling hills in the gentlest tones of green.","colours":["#dfdfce","#abb79a","#82946c","#5a7056","#b8b5a1"]},
+    {"id":"still-water","title":"Still Water","location":"Alps","subject":"Nature","mood":"Calm","orientation":"Landscape","palette":["sage","azure","slate"],"image":"/images/art/sage-lake.png","description":"An alpine horizon softened by mist and reflected in still water.","colours":["#c2c8c3","#97a9a6","#718b8b","#4d6870","#354e53"]},
+    {"id":"blue-hour","title":"Blue Hour","location":"Europe","subject":"Architecture","mood":"Atmospheric","orientation":"Portrait","palette":["slate","azure","linen"],"image":"/images/art/slate-city.png","description":"A quiet street where the cool colours of evening meet the warmth of window light.","colours":["#bdad96","#85949d","#657989","#455967","#293943"]}
+  ],
+  "collections":[
+    {"id":"golden-hour","title":"Golden Hour","palette":"amber","description":"Different places. One palette. Golden woodland, ochre architecture and the warmth of a coastal sunset.","members":["golden-woodland","ochre-arch","last-light"],"scene":"mixed-oak"},
+    {"id":"quiet-horizons","title":"Quiet Horizons","palette":"sage","description":"A calming pair of soft, natural landscapes, connected by muted greens and blue-grey.","members":["quiet-hills","still-water"],"scene":"pair-oak"}
+  ],
+  "sizes":[{"id":"small","label":"Small","short":20,"long":30,"price":25},{"id":"medium","label":"Medium","short":30,"long":45,"price":39},{"id":"large","label":"Large","short":40,"long":60,"price":59}],
+  "finishes":[{"id":"unframed","label":"Print only","price":0},{"id":"oak","label":"Natural oak","price":30},{"id":"black","label":"Black","price":30},{"id":"white","label":"White","price":30}]
+}

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "pair-oak",
+    "name": "Linen wall \u00b7 landscape pair",
+    "tags": [
+      "linen",
+      "sage"
+    ],
+    "finish": "oak",
+    "status": "published",
+    "image": "/images/scenes/room-pair.png",
+    "width": 1536,
+    "height": 1024,
+    "apertures": [
+      {
+        "x": 0.11979166666666667,
+        "y": 0.2236328125,
+        "w": 0.359375,
+        "h": 0.3466796875,
+        "fit": "cover"
+      },
+      {
+        "x": 0.5455729166666666,
+        "y": 0.2236328125,
+        "w": 0.3671875,
+        "h": 0.3466796875,
+        "fit": "cover"
+      }
+    ]
+  },
+  {
+    "id": "mixed-oak",
+    "name": "Warm living room \u00b7 mixed trio",
+    "tags": [
+      "amber",
+      "terracotta"
+    ],
+    "finish": "oak",
+    "status": "published",
+    "image": "/images/scenes/room-mixed.png",
+    "width": 1536,
+    "height": 1024,
+    "apertures": [
+      {
+        "x": 0.07291666666666667,
+        "y": 0.251953125,
+        "w": 0.2838541666666667,
+        "h": 0.2841796875,
+        "fit": "cover"
+      },
+      {
+        "x": 0.4049479166666667,
+        "y": 0.158203125,
+        "w": 0.189453125,
+        "h": 0.4111328125,
+        "fit": "cover"
+      },
+      {
+        "x": 0.6432291666666666,
+        "y": 0.251953125,
+        "w": 0.2838541666666667,
+        "h": 0.2841796875,
+        "fit": "cover"
+      }
+    ]
+  },
+  {
+    "id": "single-sage",
+    "name": "Sage wall \u00b7 portrait",
+    "tags": [
+      "sage",
+      "linen"
+    ],
+    "finish": "oak",
+    "status": "published",
+    "image": "/images/scenes/room-single.png",
+    "width": 1536,
+    "height": 1024,
+    "apertures": [
+      {
+        "x": 0.3424479166666667,
+        "y": 0.0576171875,
+        "w": 0.3151041666666667,
+        "h": 0.6572265625,
+        "fit": "cover"
+      }
+    ]
+  },
+  {
+    "id": "single-linen",
+    "name": "Linen wall \u00b7 landscape",
+    "tags": [
+      "linen",
+      "amber"
+    ],
+    "finish": "oak",
+    "status": "published",
+    "image": "/images/scenes/room-landscape.png",
+    "width": 1536,
+    "height": 1024,
+    "apertures": [
+      {
+        "x": 0.2532552083333333,
+        "y": 0.1748046875,
+        "w": 0.490234375,
+        "h": 0.4814453125,
+        "fit": "cover"
+      }
+    ]
+  }
+]
