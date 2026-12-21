@@ -12,6 +12,13 @@ Build a premium, independent photographic wall-art storefront, based on Stuart H
 - Preserve original photography and portfolio edits. Use non-destructive collection-specific Lightroom virtual copies/presets as appropriate; do not force unsuitable photographs into a palette, invent details, or compromise natural appearance. Never pass AI mock-up imagery off as the photographer's original work.
 - Cloudflare-based responsive website only, with the same shopping functionality on desktop and mobile. No native app or PWA/installability work in scope. Prioritise search-engine visibility and shareable product/collection links. Revisit app development only if the owner explicitly approves a future scope change.
 
+## Artwork fidelity and interior mock-ups (locked)
+- Generate the room/interior display backgrounds in ChatGPT's image-generation workflow, with the intended colour theme, lighting, furniture and physical frames already included. Export the finished empty-frame scene as a PNG and upload it as a reusable website background. The frames and mounts are part of the background, not newly generated around the artwork.
+- Upload each owner-supplied, final edited artwork PNG separately. Use that exact file as the artwork source; do not pass it through image generation, inpainting, generative enhancement, recolouring or any AI reconstruction. No changes to photographic content or grading.
+- Composite the artwork into predefined empty-frame apertures using deterministic website rendering (e.g. CSS/HTML layers with an aperture mask, or canvas where required). Store frame positions, dimensions, aspect ratios and optional corner coordinates per scene. Prefer straight-on, rectangular apertures for reliable initial rendering. Preserve artwork aspect ratio; show any intentional crop or mat accurately and never stretch the image. The source PNG remains unchanged.
+- Generate a new background when room style, frame type, count or arrangement changes. Do not regenerate a whole furnished room with the owner's art embedded. Explicitly distinguish an illustrative room from the exact artwork sold. Any optimised public preview derivative must be non-generative, approved, and distinct from the untouched source asset. Keep full-resolution originals out of the public repository.
+
+
 ## Workflow and scope
 Read `docs/PROJECT_STATUS.md` and `docs/PRODUCT_SPEC.md` before implementation. Record meaningful milestones, acceptance checks, known limitations and next actions in project status. Distinguish design agreements from proposals and operational launch requirements. Prefer the simplest robust implementation and finish a validated milestone rather than continuously polishing. Keep source control current.
 
