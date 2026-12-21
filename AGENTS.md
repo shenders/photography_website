@@ -10,7 +10,7 @@ Build a premium, independent photographic wall-art storefront, based on Stuart H
 - Positioning: "Inspired by places. Curated through colour." Proposed brand tagline; "Bring the world home." remains suitable alternate marketing copy.
 - Colour curation is a core differentiator, not merely a secondary product filter. Offer both place-led and colour/mood-led discovery. Create coordinated collections across places and subjects where the palette, grading and composition work together.
 - Preserve original photography and portfolio edits. Use non-destructive collection-specific Lightroom virtual copies/presets as appropriate; do not force unsuitable photographs into a palette, invent details, or compromise natural appearance. Never pass AI mock-up imagery off as the photographer's original work.
-- Cloudflare-based responsive website first; one mobile-friendly experience, optionally installable as a PWA. No separate native app at initial launch.
+- Cloudflare-based responsive website only, with the same shopping functionality on desktop and mobile. No native app or PWA/installability work in scope. Prioritise search-engine visibility and shareable product/collection links. Revisit app development only if the owner explicitly approves a future scope change.
 
 ## Workflow and scope
 Read `docs/PROJECT_STATUS.md` and `docs/PRODUCT_SPEC.md` before implementation. Record meaningful milestones, acceptance checks, known limitations and next actions in project status. Distinguish design agreements from proposals and operational launch requirements. Prefer the simplest robust implementation and finish a validated milestone rather than continuously polishing. Keep source control current.
