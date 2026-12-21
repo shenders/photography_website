@@ -6,7 +6,8 @@ Launch a responsive boutique photographic wall-art storefront with colour-led an
 
 ## Completed
 - Brand name selected: Spectraveller Studio; personal Instagram remains Spectraveller.
-- Visual direction selected: Scandinavian boutique + Modern Explorer.
+- Visual direction selected: B — The Colour Studio, combining Scandinavian boutique warmth with colour-led editorial presentation; primary emphasis is the artwork and creative curation rather than personal travel stories.
+- Primary tagline locked: "A world of places. A spectrum of colours." Supporting philosophy: "Inspired by places. Curated through colour." Discovery label: "Explore the Spectrum." Each collection has its own distinct palette.
 - D1 logo direction chosen: wordmark with five muted spectrum strokes. Production adaptation created using outlined Montserrat Regular lettering and transparent SVG/PNG assets; PNG rendered at 3200 × 602 px and inspected. Exact font, spacing, hex colours and dimensions are implementation choices based on the selected concept, subject to owner's visual review.
 - Colour-led curation established as a primary differentiator; preserve original edits and make non-destructive coordinated grades.
 - Cloudflare-based responsive website only; native apps and PWA installability explicitly excluded from scope.
@@ -14,7 +15,7 @@ Launch a responsive boutique photographic wall-art storefront with colour-led an
 
 ## Current blockers and limitations
 - No website implementation or live services yet.
-- Domain availability and formal trademark clearance not completed; preliminary web search yielded no direct competing photography retailer.
+- Owner reported registering spectravellerstudio.co.uk via Cloudflare; DNS/hosting connection not verified. Formal trademark clearance not completed; preliminary web search yielded no direct competing photography retailer.
 - Actual catalogue, public image derivatives, curated palettes and product pricing not yet final.
 - No payment/fulfilment provider contracted or live checkout. These are commercial launch dependencies, not prototype blockers.
 - Repository is public; protect originals and never commit secrets or customer data.
