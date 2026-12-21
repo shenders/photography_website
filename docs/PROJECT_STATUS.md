@@ -13,6 +13,8 @@ Launch a responsive boutique photographic wall-art storefront with colour-led an
 - Cloudflare-based responsive website only; native apps and PWA installability explicitly excluded from scope.
 - Agent instructions and proposed product scope recorded.
 
+- Locked mock-up asset workflow: ChatGPT-generated room PNG backgrounds include empty frames/mounts; owner-supplied artwork PNGs are separate, unchanged sources composited into mapped apertures via deterministic website rendering. No generative editing of the actual prints.
+
 ## Current blockers and limitations
 - No website implementation or live services yet.
 - Owner reported registering spectravellerstudio.co.uk via Cloudflare; DNS/hosting connection not verified. Formal trademark clearance not completed; preliminary web search yielded no direct competing photography retailer.
