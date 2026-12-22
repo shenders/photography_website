@@ -1,27 +1,24 @@
 # Project status — Spectraveller Studio
-Last updated: 21 December 2026
+Last updated: 22 December 2026
 
 ## Objective and definition of done
-Deliver a polished, responsive, colour-led non-transactional storefront prototype; commercial launch is separate (PRODUCT_SPEC.md). First milestone: static site, individual and collection pages, colour discovery, gallery, demo basket, local visual scene library, source-preserving compositor and desktop/mobile validation.
+Deliver a polished, mobile-first, non-transactional storefront for **fixed, framed photographic wall-art collections**, discovered through palette. Customer chooses palette, collection, quantity only. Commercial launch is separate (PRODUCT_SPEC.md).
 
-## Completed
-- Brand and locked Colour Studio concept B, D1 logo, exact headline and palette-led product presentation implemented.
-- Built 16 independent static pages with navigation, metadata, six illustrative print records, two curated collections, six palette routes, combined filters including subject/location/orientation/mood/search, configuration sizes and finishes, gallery statement/pair/triptych/mixed templates, demo basket and help.
-- Four original generated empty-frame PNG scenes (landscape single/pair, portrait single, mixed trio); mapped normalised axis-aligned openings, separate generated illustrative artwork PNGs. Cover/contain CSS applies only inside aperture. Realistic scenes remain fixed natural oak; separate proportional schematic reflects chosen demo size/finish. No owner originals used.
-- Local scene studio: PNG upload validation, drawing or precise rectangle input, undo/reset, fit, artwork selection, scene tags, draft save/load. Published sample metadata is separate from artwork and prepared for future storage/API migration.
-- No live checkout, DNS changes, subscriptions, or public deployment. Prototype explicitly labels example prices and generated art, with noindex/nofollow.
+## Completed milestones
+- 21 December: first storefront prototype (remote commit 03cbff9), six illustrative artworks and four empty-frame generated backgrounds with mapped apertures. Source PNGs separate and unchanged. 10/10 automated checks passed; browser sign-off remained outstanding.
+- 22 December: owner clarified differentiation is the complete designed collection, including individual print sizes, framing and arrangement. Palette is the sole discovery category; no standalone prints, gallery builder, extensive filters or customer customisation.
+- Implemented simplified mobile-first homepage, one shop navigation path, two populated palette pages (Amber and Sage), fixed collection details, dimensioned proportional arrangements, informational member imagery and collection-only basket. Eight public static pages. Legacy print/gallery/collection index routes redirect to Explore the Spectrum. Unpopulated palette metadata retained internally, not shown.
+- Each sample collection stores fixed artwork membership, per-member print and outer-frame dimensions, x/y position, frame finish, mount and complete-set demo price. Golden Hour footprint 92 × 32 cm, Quiet Horizons 68 × 22 cm; these are provisional examples. The model supports unequal sizes.
+- Scene Studio preserved in separate local-only dist-studio output; normal public build excludes route, script and scene metadata. No authenticated persistent publishing yet. Existing generated PNGs unchanged.
+- No checkout, DNS, hosting configuration or commercial launch actions.
 
-## Validation and remaining blocker
-- Node 24 build successful; all 10 automated tests pass: 16 static pages and internal resource routes, PNG dimensions, valid aperture geometry and compatible collections, filters, template compatibility, dimensions, configuration price and basket identity/totals, exact SHA-256 equality of all artwork and room PNGs in source vs build.
-- Local HTTP server served homepage and JavaScript successfully. Inspected every empty room background and manually mapped aperture interior edges. Syntax checked client module.
-- **Browser acceptance remains outstanding:** this execution environment has Playwright but no actual Chromium executable (/usr/lib/chromium/chromium missing); separate browser cannot access the sandbox-local preview (connection refused). Desktop/mobile visual alignment, overflow, interactive flow and keyboard behaviour are consequently not yet signed off. A repeatable Playwright acceptance script for both viewports is included in tests/browser.cjs. Do not treat static/unit test results as browser verification.
-- Gallery builder currently uses one size/finish for all prints; fixed orientation slots reorder compatible artworks only. No generated room example for landscape triptych; proportional schematic is provided. Uploaded local drafts use browser storage and a 3 MB PNG cap. No persistent authentication/publishing. These are acceptable prototype limitations, not commercial launch features.
-
-## Commercial launch dependencies
-Actual approved catalogue/public derivatives, final palette assignments/pricing, supplier and payment provider, authenticated persistent scene/catalogue admin, customer policies, domain/DNS and trademark clearance. Repository is public: never commit private originals or customer credentials. Domain spectravellerstudio.co.uk reported registered, not verified.
+## Validation and outstanding blocker
+- 12/12 automated tests pass: public pages and links, absence of print/gallery/configurator routes and controls, fixed product model, palette filtering, geometry/footprints, room compatibility, collection-only basket totals, legacy redirect configuration and studio/public separation, SHA-256 equality of all PNG inputs and build outputs.
+- Node static build and JS syntax checks pass. Browser acceptance remains outstanding: previous environment lacked a working Chromium binary, and the current environment again lacks that binary. Browser test updated for 1440px, 390px and 320px viewport flows; no claim of visual or interactive sign-off.
+- Actual photography, dimensions, resolution/print quality, framing and final pricing not approved. All sample artwork explicitly illustrative. No customer purchases.
 
 ## Highest-priority next action
-Run the included desktop/phone browser acceptance tests and review the homepage locally with the owner. Fix any real blockers found, then approve visual direction and use approved public catalogue derivatives for next milestone. No launch until separately authorised.
+Owner review of the simplified mobile storefront and the desktop layout; execute repeatable browser acceptance checks with an available Chromium installation. Fix genuine blockers, then select a small real collection catalogue and verify print quality per fixed size.
 
-## Optional later
-Additional scene styles and layouts, automated colour suggestions, customer room upload, expanded product catalogue.
+## Commercial launch dependencies
+Approved public image derivatives, proof print/crop quality, supplier and payment provider, actual prices, authenticated catalogue/scene administration, customer policies, domain/DNS and trademark clearance. Repository is public: never commit private originals or customer data. Further feature expansion not required.

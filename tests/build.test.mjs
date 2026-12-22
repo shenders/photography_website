@@ -5,20 +5,31 @@ import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 execFileSync(process.execPath,['scripts/build.mjs']);
+execFileSync(process.execPath,['scripts/build.mjs','--studio']);
 async function walk(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())out.push(...await walk(p));else out.push(p)}return out}
 const files=await walk('dist'),pages=files.filter(p=>p.endsWith('index.html'));
-test('16 independently addressable static pages with working internal links',async()=>{
- assert.equal(pages.length,16);
+test('eight public pages with metadata and working internal links',async()=>{
+ assert.equal(pages.length,8);
  for(const page of pages){
   const html=await readFile(page,'utf8');
   assert.match(html,/<h1>/);assert.match(html,/<meta name="description"/);assert.match(html,/noindex,nofollow/);
   for(const [,url] of html.matchAll(/(?:href|src)="(\/[^"]+)"/g)){
-    const path=new URL(url,'https://preview.invalid').pathname;
-    let dest=join('dist',path);const info=await stat(dest);if(info.isDirectory())await stat(join(dest,'index.html'));
+    const pathname=new URL(url,'https://preview.invalid').pathname;
+    const dest=join('dist',pathname);const info=await stat(dest);if(info.isDirectory())await stat(join(dest,'index.html'));
   }
+  assert.doesNotMatch(html,/Gallery Builder|href="\/prints|href="\/gallery|href="\/scene-studio|name="size"|name="finish"/);
  }
 });
-test('build preserves artwork and room PNG bytes exactly',async()=>{
+test('home directs to palette; palette links to complete collections only',async()=>{
+ const html=await readFile('dist/index.html','utf8');assert.match(html,/A world of places\.<br>A spectrum of colours\./);assert.match(html,/href="#palettes"/);
+ const amber=await readFile('dist/spectrum/amber/index.html','utf8');assert.match(amber,/href="\/collections\/golden-hour\//);assert.doesNotMatch(amber,/href="\/collections\/quiet-horizons\//);
+ const detail=await readFile('dist/collections/golden-hour/index.html','utf8');assert.match(detail,/92 × 32 cm/);assert.match(detail,/Add collection to basket/);assert.match(detail,/£165/);assert.doesNotMatch(detail,/<select|<input/);
+});
+test('scene editor is excluded from public build but retained in separate local studio output',async()=>{
+ assert.ok(!files.some(f=>/scene-studio|studio\.mjs|scenes\.json/.test(f)));const html=await readFile('dist-studio/scene-studio/index.html','utf8');assert.match(html,/src="\/studio.mjs"/);
+ assert.match(await readFile('dist/_redirects','utf8'),/\/prints\/\* \/spectrum\//);
+});
+test('build preserves all artwork and room PNG bytes exactly',async()=>{
  for(const file of files.filter(p=>p.startsWith('dist/images/')&&p.endsWith('.png'))){
   const sum=b=>createHash('sha256').update(b).digest('hex');
   assert.equal(sum(await readFile(file)),sum(await readFile(file.replace('dist/','public/'))));

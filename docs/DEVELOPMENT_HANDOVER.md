@@ -1,5 +1,7 @@
 # Development handover — Spectraveller Studio
 
+> Historical first-prototype brief (21 December 2026). The owner revised the product model on 22 December: fixed framed collections only, palette-only discovery, no individual prints, gallery builder or customer configuration, Scene Studio local-only. For current requirements see AGENTS.md, PRODUCT_SPEC.md and PROJECT_STATUS.md.
+
 Date: 21 December 2026
 Repository: shenders/photography_website
 Branch: main
