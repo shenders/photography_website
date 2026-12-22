@@ -3,6 +3,13 @@ export const validAperture = a => [a.x,a.y,a.w,a.h].every(Number.isFinite) && a.
 export const apertureStyle = a => `left:${a.x*100}%;top:${a.y*100}%;width:${a.w*100}%;height:${a.h*100}%`;
 export const collectionsForPalette = (collections,id) => collections.filter(c=>c.palette===id);
 export const activePalettes = ({palettes,collections}) => palettes.filter(p=>collectionsForPalette(collections,p.id).length);
+// Optional collection-level subject tags; an untagged collection remains available by palette.
+export const collectionsForTheme = (collections,id) => collections.filter(c=>Array.isArray(c.themeIds)&&c.themeIds.includes(id));
+export const activeThemes = ({themes=[],collections}) => themes.filter(t=>collectionsForTheme(collections,t.id).length);
+export function validThemeTags(collection,themes){
+ const tags=collection.themeIds;
+ return tags===undefined||(Array.isArray(tags)&&new Set(tags).size===tags.length&&tags.every(id=>themes.some(t=>t.id===id)));
+}
 export function layoutBounds(members){
  return {width:Math.max(...members.map(m=>m.x+m.frameWidth)), height:Math.max(...members.map(m=>m.y+m.frameHeight))};
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {activePalettes,collectionsForPalette,layoutBounds,validLayout,validAperture,apertureStyle,frameCompatible,addCollection,normalizeBasket,basketTotal} from '../src/model.mjs';
+import {activePalettes,collectionsForPalette,activeThemes,collectionsForTheme,validThemeTags,layoutBounds,validLayout,validAperture,apertureStyle,frameCompatible,addCollection,normalizeBasket,basketTotal} from '../src/model.mjs';
 const catalogue=JSON.parse(await readFile('data/catalogue.json','utf8'));
 const scenes=JSON.parse(await readFile('data/scenes.json','utf8'));
 const {prints,collections}=catalogue,find=id=>prints.find(p=>p.id===id);
@@ -9,6 +9,22 @@ test('palette discovery shows only palette groups with collections',()=>{
  assert.deepEqual(activePalettes(catalogue).map(p=>p.id),['amber','sage']);
  assert.deepEqual(collectionsForPalette(collections,'amber').map(c=>c.id),['golden-hour']);
  assert.equal(collectionsForPalette(collections,'slate').length,0);
+});
+test('themes are optional, support multiple subject tags and hide empty categories',()=>{
+ const active=activeThemes(catalogue).map(t=>t.id);
+ assert.deepEqual(active,['mountains','coastal','woodland','architecture','countryside']);
+ assert.deepEqual(collectionsForTheme(collections,'coastal').map(c=>c.id),['golden-hour']);
+ assert.deepEqual(collectionsForTheme(collections,'woodland'),collectionsForTheme(collections,'coastal'));
+ assert.equal(collectionsForTheme(collections,'cityscapes').length,0);
+ const untagged={...collections[0],themeIds:undefined};
+ assert.ok(validThemeTags(untagged,catalogue.themes));
+ assert.ok(validThemeTags({...untagged,themeIds:[]},catalogue.themes));
+ assert.equal(collectionsForTheme([untagged],'woodland').length,0);
+ assert.equal(collectionsForPalette([untagged],'amber').length,1);
+ assert.ok(!validThemeTags({...untagged,themeIds:['unknown']},catalogue.themes));
+ assert.ok(!validThemeTags({...untagged,themeIds:['woodland','woodland']},catalogue.themes));
+ assert.ok(!validThemeTags({...untagged,themeIds:'woodland'},catalogue.themes));
+ for(const c of collections)assert.ok(validThemeTags(c,catalogue.themes));
 });
 test('fixed products are complete collection designs, not options',()=>{
  assert.equal(catalogue.sizes,undefined);assert.equal(catalogue.finishes,undefined);

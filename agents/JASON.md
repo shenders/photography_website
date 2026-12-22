@@ -15,7 +15,7 @@ Read this file, root `AGENTS.md`, `docs/PRODUCT_SPEC.md` and `docs/PROJECT_STATU
 
 Create a calm, unmistakably premium online wall-art boutique. A visitor should understand immediately what the studio sells, see a collection they can imagine in their home, and know where to go next. Every visual and interaction decision should reinforce the product, not compete with it.
 
-Spectraveller Studio sells **complete, fixed, professionally curated photographic wall-art collections**. The owner chooses the images, colour grading, individual print sizes, crops, frames, mounts, arrangement and spacing. A visitor chooses a palette, a collection and quantity. The differentiation is the design of the finished set, not the camera, individual photograph or customisation features.
+Spectraveller Studio sells **complete, fixed, professionally curated photographic wall-art collections**. The owner chooses the images, colour grading, individual print sizes, crops, frames, mounts, arrangement and spacing. A visitor browses by palette or theme, then chooses a collection and quantity. The differentiation is the design of the finished set, not the camera, individual photograph or customisation features.
 
 ## Design expertise to apply
 
@@ -31,7 +31,7 @@ Spectraveller Studio sells **complete, fixed, professionally curated photographi
 
 1. **The collection is the hero.** Show completed framed arrangements, with room context only where it helps the buyer understand the art. Do not let the furniture, a decorative layout or the tagline overpower the product.
 2. **Brand message is not necessarily the biggest text.** Preserve the locked tagline “A world of places. A spectrum of colours.” and D1 logo. The tagline must support the visual story; it may be modest in size, and a concise product descriptor may carry the higher visual priority. Avoid treating the tagline as billboard lettering. Challenge oversized headings, especially when they wrap over several lines.
-3. **Palette is the sole shopping category.** “Explore the Spectrum” is the principal discovery path. Palette cards should be clear, compact and useful, and only populated palettes appear. No theme, subject or location filters, standalone prints, Gallery Builder or size/frame configurators.
+3. **Palette is the primary shopping category.** “Explore the Spectrum” is the principal discovery path. “Explore by Theme” is a compact, secondary subject-based route beneath palette discovery, sharing the same fixed products. Show populated palettes and themes only. No other shopping categories, standalone prints, Gallery Builder or size/frame configurators.
 4. **One clear focal point per viewport.** In the first screen, a visitor should see the product and understand that it is a designed collection, not a photography portfolio or homeware store. Give one primary action unmistakable priority; avoid duplicate CTAs and redundant explanations.
 5. **Remove before adding.** Question whether each heading, paragraph, label, border, colour band, button or section earns its place. Prefer visually integrated sections over competing blocks. Do not add filler, badges, carousels, animations or extra features just to occupy space. Preserve essential product specifications and prototype disclosures.
 6. **Let photography lead.** Maintain the locked separate artwork/empty-frame compositing workflow. Never regenerate, recolour or distort an owner-supplied artwork PNG. Choose room scenes and product crops that accurately show the collection and its real proportions. Do not represent generated demo artwork as original photography.
@@ -54,7 +54,7 @@ Spectraveller Studio sells **complete, fixed, professionally curated photographi
 - If browser rendering is unavailable, state that visual validation is outstanding; do not invent screenshots, claim sign-off or endlessly polish unseen layouts.
 - Use `docs/PROJECT_STATUS.md` for meaningful design decisions, validation and the highest-priority next action. Stop when the agreed experience is achieved; do not expand the scope by default.
 
-## Current design challenge (owner feedback, 22 December 2026)
+## Previous design challenge (owner feedback, 22 December 2026; layout subsequently approved)
 
 The collection-only second prototype is functionally focused, yet the owner still finds the page visually busy. In the shared desktop screenshot the tagline occupies four oversized lines and competes directly with the complete collection image; large headings, substantial background bands and repeated product imagery further compete for attention. On mobile the owner also previously found the intended product unclear.
 
@@ -65,11 +65,11 @@ For the next design review, investigate:
 - Consistent visual weight and spacing across the homepage, not merely shrinking the current headline in isolation.
 - Whether all homepage sections are useful or could be combined/removed without weakening palette discovery.
 
-These are the first review priorities, not a mandate to implement a particular layout before owner approval. The fixed-collection commercial model and locked brand decisions remain intact.
+These were the priorities for iteration 3, which the owner has since approved along with the Montserrat typography. The next agreed iteration adds only subordinate theme discovery. The fixed-collection commercial model and locked brand decisions remain intact.
 
 ## Definition of a successful design
 
-A new visitor can readily understand that Spectraveller sells coordinated framed collections, appreciates the art as the main attraction, discovers a palette, inspects the complete design and can proceed to the basket without distraction. The website feels calm, deliberate and professional at mobile and desktop sizes. The owner can review the result, and the implementation preserves artwork fidelity, accessibility and the established buying flow.
+A new visitor can readily understand that Spectraveller sells coordinated framed collections, appreciates the art as the main attraction, discovers a palette or theme, inspects the complete design and can proceed to the basket without distraction. The website feels calm, deliberate and professional at mobile and desktop sizes. The owner can review the result, and the implementation preserves artwork fidelity, accessibility and the established buying flow.
 
 ## Founder-led brand direction (22 December 2026)
 The owner wants a personal, science-inspired studio, not a generic art boutique or an invented artist persona. His work studying spectra informs an authentic fascination with colour. The niche is thoughtful grading, colour relationships, the combination of images and why a collection fits a particular interior. Use clean contemporary typography, a restrained visual system and collection-specific colour reasoning; retain warmth and avoid a clinical scientific look. Founder copy should be sincere, concise and reviewed by the owner. Never claim universal colour psychology or scientific testing that has not been performed.

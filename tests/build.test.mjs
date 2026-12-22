@@ -8,8 +8,8 @@ execFileSync(process.execPath,['scripts/build.mjs']);
 execFileSync(process.execPath,['scripts/build.mjs','--studio']);
 async function walk(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())out.push(...await walk(p));else out.push(p)}return out}
 const files=await walk('dist'),pages=files.filter(p=>p.endsWith('index.html'));
-test('eight public pages with metadata and working internal links',async()=>{
- assert.equal(pages.length,8);
+test('fourteen public pages with metadata and working internal links',async()=>{
+ assert.equal(pages.length,14);
  for(const page of pages){
   const html=await readFile(page,'utf8');
   assert.match(html,/<h1>/);assert.match(html,/<meta name="description"/);assert.match(html,/noindex,nofollow/);
@@ -64,4 +64,35 @@ test('local brand fonts are packaged with their licence and preloaded on public 
  }
  assert.match(await readFile('dist/fonts/OFL-Montserrat.txt','utf8'),/SIL OPEN FONT LICENSE/);
  for(const page of pages)assert.match(await readFile(page,'utf8'),/rel="preload" href="\/fonts\/montserrat-regular.woff" as="font"/);
+});
+
+test('theme discovery is subordinate to palette and each populated tag links to the canonical collection',async()=>{
+ const home=await readFile('dist/index.html','utf8');
+ assert.ok(home.indexOf('id="palettes"')<home.indexOf('id="themes"'));
+ assert.ok(home.indexOf('id="themes"')<home.indexOf('class="section founder-section"'));
+ const catalogue=JSON.parse(await readFile('data/catalogue.json','utf8'));
+ const cards=html=>[...html.matchAll(/<article class="collection-card">.*?<\/article>/gs)].map(m=>m[0]);
+ const hub=await readFile('dist/themes/index.html','utf8');
+ for(const theme of catalogue.themes){
+  const sets=catalogue.collections.filter(c=>c.themeIds?.includes(theme.id));
+  const href='/themes/'+theme.id+'/';
+  if(!sets.length){
+   assert.ok(!home.includes(href));assert.ok(!hub.includes(href));
+   assert.ok(!pages.includes('dist'+href+'index.html'));
+   continue;
+  }
+  assert.ok(home.includes(href));assert.ok(hub.includes(href));
+  const themed=await readFile('dist'+href+'index.html','utf8');
+  const themeCards=cards(themed);
+  assert.equal(themeCards.length,sets.length);
+  for(const c of sets){
+   const link='/collections/'+c.id+'/';
+   const paletteCards=cards(await readFile('dist/spectrum/'+c.palette+'/index.html','utf8'));
+   assert.equal(themeCards.find(card=>card.includes(link)),paletteCards.find(card=>card.includes(link)));
+   assert.ok(themeCards.some(card=>card.includes(link)));
+  }
+ }
+ assert.equal(pages.filter(p=>p.startsWith('dist/collections/')).length,catalogue.collections.length);
+ const themeSection=home.split('id="themes"')[1].split('</section>')[0];
+ assert.doesNotMatch(themeSection,/<img|class="button"|class="scene"/);
 });

@@ -128,3 +128,20 @@ p{font-weight:400}
  .hero-copy .hero-product{font-size:1.4rem}
  .hero-copy h1{font-size:.85rem}
 }
+
+/* Secondary subject discovery: no new imagery, colour blocks or primary CTA. */
+.theme-home{padding:0 0 26px}
+.theme-home-inner{display:flex;align-items:baseline;gap:8px 32px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.theme-home h2{font-size:1.1rem;letter-spacing:-.015em;flex:0 0 auto}
+.theme-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;list-style:none;margin:0;padding:0}
+.theme-links li{min-width:0;max-width:100%}
+.theme-links a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:.86rem;line-height:1.4;color:var(--ink);text-decoration:underline;text-decoration-color:#9b9d94;text-underline-offset:4px;padding:4px 0}
+.theme-links a:hover{text-decoration-color:currentColor}
+.theme-links a span{font-size:.79rem;color:var(--muted);text-decoration:none}
+.alternate-discovery{margin-top:16px}
+@media(max-width:760px){
+ .theme-home{padding-bottom:22px}
+ .theme-home-inner{display:block;padding-top:16px}
+ .theme-home h2{margin:0 0 2px;font-size:1.05rem}
+ .theme-links{gap:0 20px}
+}

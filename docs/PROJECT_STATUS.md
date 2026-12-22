@@ -2,11 +2,11 @@
 Last updated: 22 December 2026
 
 ## Objective and definition of done
-Deliver a polished, mobile-first, non-transactional storefront for **fixed, framed photographic wall-art collections**, discovered through palette. Customer chooses palette, collection, quantity only. Commercial launch is separate (PRODUCT_SPEC.md).
+Deliver a polished, mobile-first, non-transactional storefront for **fixed, framed photographic wall-art collections**, discovered primarily through palette and secondarily through theme. Customer chooses collection and quantity only. Commercial launch is separate (PRODUCT_SPEC.md).
 
 ## Completed milestones
 - 21 December: first storefront prototype (remote commit 03cbff9), six illustrative artworks and four empty-frame generated backgrounds with mapped apertures. Source PNGs separate and unchanged. 10/10 automated checks passed; browser sign-off remained outstanding.
-- 22 December: owner clarified differentiation is the complete designed collection, including individual print sizes, framing and arrangement. Palette is the sole discovery category; no standalone prints, gallery builder, extensive filters or customer customisation.
+- 22 December: owner clarified differentiation is the complete designed collection, including individual print sizes, framing and arrangement. At that stage palette was the sole discovery category; no standalone prints, gallery builder, extensive filters or customer customisation.
 - Implemented simplified mobile-first homepage, one shop navigation path, two populated palette pages (Amber and Sage), fixed collection details, dimensioned proportional arrangements, informational member imagery and collection-only basket. Eight public static pages. Legacy print/gallery/collection index routes redirect to Explore the Spectrum. Unpopulated palette metadata retained internally, not shown.
 - Each sample collection stores fixed artwork membership, per-member print and outer-frame dimensions, x/y position, frame finish, mount and complete-set demo price. Golden Hour footprint 92 × 32 cm, Quiet Horizons 68 × 22 cm; these are provisional examples. The model supports unequal sizes.
 - Scene Studio preserved in separate local-only dist-studio output; normal public build excludes route, script and scene metadata. No authenticated persistent publishing yet. Existing generated PNGs unchanged.
@@ -19,13 +19,15 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 
 - Added [Julie](../agents/JULIE.md) as the specialist brand and product strategy director, registered alongside Jason. Julie advises on customer value, positioning, colour-led curation, offer and commercial validation; Jason owns website design/UX. No changes to the approved product model, brand assets, website or existing launch priorities.
 
+- Owner approves Montserrat fonts and, after Julie strategy discussion, approves secondary theme discovery: collections may originate from any coherent subject/place/atmosphere/composition as well as colour. Colour grading remains the signature. Implemented a compact text-link row beneath palette swatches, a theme index and populated theme pages reusing the same collection cards/URLs. Sample tags: Golden Hour features coastal, woodland and architecture; Quiet Horizons features mountains and countryside; Cityscapes hidden (no matching collection). Assumed prototype subject tags for review, not final taxonomy. Optional and multiple tags supported. Existing hero, typography, gallery/collection product data, basket and image assets unchanged. Updated both persona guides and project specification.
+
 ## Validation and outstanding blocker
-- 14/14 automated tests pass: public pages and links, absence of print/gallery/configurator routes and controls, fixed product model, palette filtering, geometry/footprints, room compatibility, collection-only basket totals, legacy redirect configuration and studio/public separation, SHA-256 equality of all PNG inputs and build outputs.
-- Node static build and JS syntax checks pass. Browser acceptance remains outstanding: system Chromium has no executable payload and Playwright browser download was blocked (HTTP 403). Updated browser checks for 1440px, 390px and 320px viewport flows; no claim of visual or interactive sign-off.
+- 16/16 automated tests pass: public pages and links, absence of print/gallery/configurator routes and controls, fixed product model, palette/theme filtering, shared product-card identity, optional/multiple tags, geometry/footprints, room compatibility, collection-only basket totals, legacy redirect configuration and studio/public separation, SHA-256 equality of all PNG inputs and build outputs.
+- Node static build and JS syntax checks pass. HTTP smoke check passed for 12 public pages, an inactive theme returning 404 and local font asset. Browser acceptance remains outstanding: system Chromium has no executable payload and Playwright browser download was blocked (HTTP 403). Updated browser checks for 1440px, 390px and 320px viewport flows, including adding the same product via both routes; the attempt failed at launch because Chromium is missing; no claim of visual or interactive sign-off.
 - Actual photography, dimensions, resolution/print quality, framing and final pricing not approved. All sample artwork explicitly illustrative. No customer purchases.
 
 ## Highest-priority next action
-Owner review of the typography refinement in the existing preview on desktop and mobile. The iteration 3 layout is accepted. Run browser acceptance when Chromium is available, then move to selecting a small real collection catalogue and verifying print quality per fixed size. Avoid adding features.
+Owner review of compact theme discovery on desktop/mobile. Layout and typography accepted. Run browser acceptance when Chromium is available, then select a small real collection catalogue and verify print quality per fixed size. Avoid adding features.
 
 ## Commercial launch dependencies
 Approved public image derivatives, proof print/crop quality, supplier and payment provider, actual prices, authenticated catalogue/scene administration, customer policies, domain/DNS and trademark clearance. Repository is public: never commit private originals or customer data. Further feature expansion not required.

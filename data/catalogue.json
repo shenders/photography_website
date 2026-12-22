@@ -246,7 +246,12 @@
       "designNotes": {
         "harmony": "Golden highlights and ochre tones connect the woodland, architecture and coast. Cooler touches in the sky and water provide contrast, while the portrait in the centre gives the two landscapes a balanced rhythm.",
         "interior": "Try warm white walls, natural oak and soft cream textiles. The amber tones can introduce warmth to a neutral room without requiring every furnishing to match."
-      }
+      },
+      "themeIds": [
+        "coastal",
+        "woodland",
+        "architecture"
+      ]
     },
     {
       "id": "quiet-horizons",
@@ -280,7 +285,43 @@
       "designNotes": {
         "harmony": "Muted greens and blue-grey connect the hills and lake, while soft light and low contrast keep the two photographs visually gentle. Their matching landscape formats create a quiet, even arrangement.",
         "interior": "Try linen, pale oak and muted green or stone-coloured walls. The subdued palette is a considered option for spaces where you prefer a softer atmosphere."
-      }
+      },
+      "themeIds": [
+        "mountains",
+        "countryside"
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "cityscapes",
+      "name": "Cityscapes",
+      "description": "Collections featuring urban skylines and city scenes."
+    },
+    {
+      "id": "mountains",
+      "name": "Mountains",
+      "description": "Collections featuring mountain scenery."
+    },
+    {
+      "id": "coastal",
+      "name": "Coastal",
+      "description": "Collections featuring coastlines and seascapes."
+    },
+    {
+      "id": "woodland",
+      "name": "Woodland",
+      "description": "Collections featuring woodland scenes."
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture",
+      "description": "Collections featuring architectural subjects."
+    },
+    {
+      "id": "countryside",
+      "name": "Countryside",
+      "description": "Collections featuring rural landscapes."
     }
   ]
 }
