@@ -17,6 +17,8 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 
 - Owner approves iteration 3 layout; typography refinement uses the exact Montserrat Regular from the logo, self-hosted with Bold for functional emphasis. Maintained grids, copy, asset composition and navigation. Tested font packaging, licence and preload; browser visual review remains outstanding.
 
+- Added [Julie](../agents/JULIE.md) as the specialist brand and product strategy director, registered alongside Jason. Julie advises on customer value, positioning, colour-led curation, offer and commercial validation; Jason owns website design/UX. No changes to the approved product model, brand assets, website or existing launch priorities.
+
 ## Validation and outstanding blocker
 - 14/14 automated tests pass: public pages and links, absence of print/gallery/configurator routes and controls, fixed product model, palette filtering, geometry/footprints, room compatibility, collection-only basket totals, legacy redirect configuration and studio/public separation, SHA-256 equality of all PNG inputs and build outputs.
 - Node static build and JS syntax checks pass. Browser acceptance remains outstanding: system Chromium has no executable payload and Playwright browser download was blocked (HTTP 403). Updated browser checks for 1440px, 390px and 320px viewport flows; no claim of visual or interactive sign-off.
