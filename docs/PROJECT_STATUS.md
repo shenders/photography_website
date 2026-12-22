@@ -15,13 +15,15 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 
 - Jason iteration 3: smaller tagline, clean sans-serif hierarchy, larger collection-first hero, neutral continuous background and compact swatch navigation; removed the repeated featured-collection gallery. Added concise first-person founder introduction about studying spectra, a fuller About page and data-driven, explicitly illustrative colour harmony/interior notes on both sample products. No asset edits or new commerce features. Founder and collection copy are draft wording for owner review.
 
+- Owner approves iteration 3 layout; typography refinement uses the exact Montserrat Regular from the logo, self-hosted with Bold for functional emphasis. Maintained grids, copy, asset composition and navigation. Tested font packaging, licence and preload; browser visual review remains outstanding.
+
 ## Validation and outstanding blocker
-- 13/13 automated tests pass: public pages and links, absence of print/gallery/configurator routes and controls, fixed product model, palette filtering, geometry/footprints, room compatibility, collection-only basket totals, legacy redirect configuration and studio/public separation, SHA-256 equality of all PNG inputs and build outputs.
+- 14/14 automated tests pass: public pages and links, absence of print/gallery/configurator routes and controls, fixed product model, palette filtering, geometry/footprints, room compatibility, collection-only basket totals, legacy redirect configuration and studio/public separation, SHA-256 equality of all PNG inputs and build outputs.
 - Node static build and JS syntax checks pass. Browser acceptance remains outstanding: system Chromium has no executable payload and Playwright browser download was blocked (HTTP 403). Updated browser checks for 1440px, 390px and 320px viewport flows; no claim of visual or interactive sign-off.
 - Actual photography, dimensions, resolution/print quality, framing and final pricing not approved. All sample artwork explicitly illustrative. No customer purchases.
 
 ## Highest-priority next action
-Owner review of iteration 3 in the existing preview, desktop and mobile; run browser acceptance when Chromium is available. If the hierarchy and personal direction are accepted, move to selecting a small real collection catalogue and verifying print quality per fixed size. Avoid adding features.
+Owner review of the typography refinement in the existing preview on desktop and mobile. The iteration 3 layout is accepted. Run browser acceptance when Chromium is available, then move to selecting a small real collection catalogue and verifying print quality per fixed size. Avoid adding features.
 
 ## Commercial launch dependencies
 Approved public image derivatives, proof print/crop quality, supplier and payment provider, actual prices, authenticated catalogue/scene administration, customer policies, domain/DNS and trademark clearance. Repository is public: never commit private originals or customer data. Further feature expansion not required.

@@ -52,3 +52,16 @@ test('collection-led homepage avoids repeated room imagery and introduces the fo
   assert.match(detail,/Design notes for this illustrative collection/);
  }
 });
+
+test('local brand fonts are packaged with their licence and preloaded on public pages',async()=>{
+ const css=await readFile('dist/style.css','utf8');
+ assert.match(css,/font-family:Montserrat/);
+ for(const name of ['montserrat-regular.woff','montserrat-bold.woff']){
+  const font=await readFile('dist/fonts/'+name);
+  assert.equal(font.subarray(0,4).toString(),'wOFF');
+  assert.ok(css.includes('/fonts/'+name));
+  assert.deepEqual(font,await readFile('public/fonts/'+name));
+ }
+ assert.match(await readFile('dist/fonts/OFL-Montserrat.txt','utf8'),/SIL OPEN FONT LICENSE/);
+ for(const page of pages)assert.match(await readFile(page,'utf8'),/rel="preload" href="\/fonts\/montserrat-regular.woff" as="font"/);
+});
