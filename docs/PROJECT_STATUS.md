@@ -13,13 +13,15 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 - No checkout, DNS, hosting configuration or commercial launch actions.
 - Owner review: second prototype still looks too busy; desktop tagline is oversized and competes with the artwork. Created [Jason](../agents/JASON.md) as specialist visual design/UX director to lead the next design review. No website presentation changes in this documentation milestone.
 
+- Jason iteration 3: smaller tagline, clean sans-serif hierarchy, larger collection-first hero, neutral continuous background and compact swatch navigation; removed the repeated featured-collection gallery. Added concise first-person founder introduction about studying spectra, a fuller About page and data-driven, explicitly illustrative colour harmony/interior notes on both sample products. No asset edits or new commerce features. Founder and collection copy are draft wording for owner review.
+
 ## Validation and outstanding blocker
-- 12/12 automated tests pass: public pages and links, absence of print/gallery/configurator routes and controls, fixed product model, palette filtering, geometry/footprints, room compatibility, collection-only basket totals, legacy redirect configuration and studio/public separation, SHA-256 equality of all PNG inputs and build outputs.
-- Node static build and JS syntax checks pass. Browser acceptance remains outstanding: previous environment lacked a working Chromium binary, and the current environment again lacks that binary. Browser test updated for 1440px, 390px and 320px viewport flows; no claim of visual or interactive sign-off.
+- 13/13 automated tests pass: public pages and links, absence of print/gallery/configurator routes and controls, fixed product model, palette filtering, geometry/footprints, room compatibility, collection-only basket totals, legacy redirect configuration and studio/public separation, SHA-256 equality of all PNG inputs and build outputs.
+- Node static build and JS syntax checks pass. Browser acceptance remains outstanding: system Chromium has no executable payload and Playwright browser download was blocked (HTTP 403). Updated browser checks for 1440px, 390px and 320px viewport flows; no claim of visual or interactive sign-off.
 - Actual photography, dimensions, resolution/print quality, framing and final pricing not approved. All sample artwork explicitly illustrative. No customer purchases.
 
 ## Highest-priority next action
-Activate Jason for a focused collection-first visual design review of the desktop and mobile homepages. Agree a more restrained hierarchy and a compact palette discovery experience, then implement and validate the agreed changes using an available browser. Avoid adding features. Subsequently select a small real collection catalogue and verify print quality per fixed size.
+Owner review of iteration 3 in the existing preview, desktop and mobile; run browser acceptance when Chromium is available. If the hierarchy and personal direction are accepted, move to selecting a small real collection catalogue and verifying print quality per fixed size. Avoid adding features.
 
 ## Commercial launch dependencies
 Approved public image derivatives, proof print/crop quality, supplier and payment provider, actual prices, authenticated catalogue/scene administration, customer policies, domain/DNS and trademark clearance. Repository is public: never commit private originals or customer data. Further feature expansion not required.

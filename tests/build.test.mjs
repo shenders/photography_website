@@ -21,7 +21,7 @@ test('eight public pages with metadata and working internal links',async()=>{
  }
 });
 test('home directs to palette; palette links to complete collections only',async()=>{
- const html=await readFile('dist/index.html','utf8');assert.match(html,/A world of places\.<br>A spectrum of colours\./);assert.match(html,/href="#palettes"/);
+ const html=await readFile('dist/index.html','utf8');assert.match(html,/A world of places\.<br> A spectrum of colours\./);assert.match(html,/href="#palettes"/);
  const amber=await readFile('dist/spectrum/amber/index.html','utf8');assert.match(amber,/href="\/collections\/golden-hour\//);assert.doesNotMatch(amber,/href="\/collections\/quiet-horizons\//);
  const detail=await readFile('dist/collections/golden-hour/index.html','utf8');assert.match(detail,/92 × 32 cm/);assert.match(detail,/Add collection to basket/);assert.match(detail,/£165/);assert.doesNotMatch(detail,/<select|<input/);
 });
@@ -33,5 +33,22 @@ test('build preserves all artwork and room PNG bytes exactly',async()=>{
  for(const file of files.filter(p=>p.startsWith('dist/images/')&&p.endsWith('.png'))){
   const sum=b=>createHash('sha256').update(b).digest('hex');
   assert.equal(sum(await readFile(file)),sum(await readFile(file.replace('dist/','public/'))));
+ }
+});
+
+test('collection-led homepage avoids repeated room imagery and introduces the founder',async()=>{
+ const home=await readFile('dist/index.html','utf8');
+ assert.equal((home.match(/class="scene"/g)||[]).length,1);
+ assert.match(home,/Photographic wall art,<br> curated through colour/);
+ assert.match(home,/physicist involves studying spectra/);
+ assert.match(home,/Illustrative collection/);
+ assert.match(home,/href="\/spectrum\/amber\/"/);
+ assert.match(home,/href="\/spectrum\/sage\/"/);
+ assert.doesNotMatch(home,/Featured collections|href="\/spectrum\/azure\/"/);
+ for(const id of ['golden-hour','quiet-horizons']){
+  const detail=await readFile('dist/collections/'+id+'/index.html','utf8');
+  assert.match(detail,/Why these colours work together/);
+  assert.match(detail,/In your home/);
+  assert.match(detail,/Design notes for this illustrative collection/);
  }
 });

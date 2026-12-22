@@ -70,3 +70,6 @@ These are the first review priorities, not a mandate to implement a particular l
 ## Definition of a successful design
 
 A new visitor can readily understand that Spectraveller sells coordinated framed collections, appreciates the art as the main attraction, discovers a palette, inspects the complete design and can proceed to the basket without distraction. The website feels calm, deliberate and professional at mobile and desktop sizes. The owner can review the result, and the implementation preserves artwork fidelity, accessibility and the established buying flow.
+
+## Founder-led brand direction (22 December 2026)
+The owner wants a personal, science-inspired studio, not a generic art boutique or an invented artist persona. His work studying spectra informs an authentic fascination with colour. The niche is thoughtful grading, colour relationships, the combination of images and why a collection fits a particular interior. Use clean contemporary typography, a restrained visual system and collection-specific colour reasoning; retain warmth and avoid a clinical scientific look. Founder copy should be sincere, concise and reviewed by the owner. Never claim universal colour psychology or scientific testing that has not been performed.
