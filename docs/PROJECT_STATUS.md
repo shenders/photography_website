@@ -23,6 +23,8 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 
 - Added [Albert](../agents/ALBERT.md) as the principal photographic art director and colour specialist, registered alongside Julie and Jason. Albert advises on Lightroom editing, colour science, collection cohesion, fixed framing and arrangement, interior compatibility, print preparation and proofing. Existing brand, product model, website code and launch priorities unchanged.
 
+- Added [Lucy](../agents/LUCY.md) as Stuart's executive partner, registered with the specialist team. Lucy integrates team progress and evidence, challenges assumptions, advises on tactical priorities and business operations, and prepares concise handoffs. No new business decisions, deadlines, website changes or launch commitments.
+
 ## Validation and outstanding blocker
 - 16/16 automated tests pass: public pages and links, absence of print/gallery/configurator routes and controls, fixed product model, palette/theme filtering, shared product-card identity, optional/multiple tags, geometry/footprints, room compatibility, collection-only basket totals, legacy redirect configuration and studio/public separation, SHA-256 equality of all PNG inputs and build outputs.
 - Node static build and JS syntax checks pass. HTTP smoke check passed for 12 public pages, an inactive theme returning 404 and local font asset. Browser acceptance remains outstanding: system Chromium has no executable payload and Playwright browser download was blocked (HTTP 403). Updated browser checks for 1440px, 390px and 320px viewport flows, including adding the same product via both routes; the attempt failed at launch because Chromium is missing; no claim of visual or interactive sign-off.
