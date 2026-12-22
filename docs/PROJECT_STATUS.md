@@ -11,6 +11,7 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 - Each sample collection stores fixed artwork membership, per-member print and outer-frame dimensions, x/y position, frame finish, mount and complete-set demo price. Golden Hour footprint 92 × 32 cm, Quiet Horizons 68 × 22 cm; these are provisional examples. The model supports unequal sizes.
 - Scene Studio preserved in separate local-only dist-studio output; normal public build excludes route, script and scene metadata. No authenticated persistent publishing yet. Existing generated PNGs unchanged.
 - No checkout, DNS, hosting configuration or commercial launch actions.
+- Owner review: second prototype still looks too busy; desktop tagline is oversized and competes with the artwork. Created [Jason](../agents/JASON.md) as specialist visual design/UX director to lead the next design review. No website presentation changes in this documentation milestone.
 
 ## Validation and outstanding blocker
 - 12/12 automated tests pass: public pages and links, absence of print/gallery/configurator routes and controls, fixed product model, palette filtering, geometry/footprints, room compatibility, collection-only basket totals, legacy redirect configuration and studio/public separation, SHA-256 equality of all PNG inputs and build outputs.
@@ -18,7 +19,7 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 - Actual photography, dimensions, resolution/print quality, framing and final pricing not approved. All sample artwork explicitly illustrative. No customer purchases.
 
 ## Highest-priority next action
-Owner review of the simplified mobile storefront and the desktop layout; execute repeatable browser acceptance checks with an available Chromium installation. Fix genuine blockers, then select a small real collection catalogue and verify print quality per fixed size.
+Activate Jason for a focused collection-first visual design review of the desktop and mobile homepages. Agree a more restrained hierarchy and a compact palette discovery experience, then implement and validate the agreed changes using an available browser. Avoid adding features. Subsequently select a small real collection catalogue and verify print quality per fixed size.
 
 ## Commercial launch dependencies
 Approved public image derivatives, proof print/crop quality, supplier and payment provider, actual prices, authenticated catalogue/scene administration, customer policies, domain/DNS and trademark clearance. Repository is public: never commit private originals or customer data. Further feature expansion not required.
