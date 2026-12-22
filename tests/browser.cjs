@@ -24,7 +24,7 @@ const base='http://127.0.0.1:4173';
    assert.equal(await page.locator('#add-collection').count(),0);
    assert.match(await page.locator('.availability').innerText(),/Price to be confirmed/);
    assert.equal(await page.locator('.artwork-image').count(),3);
-   for (const position of ['59372','59373','59374']) {
+   for (const position of ['59387','59373','59374']) {
     await page.locator('.artwork-image[href="/images/art/'+position+'.webp"]').click();
     await page.waitForURL('**/images/art/'+position+'.webp');
     await page.goBack();

@@ -102,7 +102,7 @@ test('Woodland Gold is the only public product and original photographs are dire
  const catalogue=JSON.parse(await readFile('dist/data/catalogue.json','utf8'));
  assert.deepEqual(catalogue.collections.map(c=>c.id),['woodland-gold']);
  const detail=await readFile('dist/collections/woodland-gold/index.html','utf8');
- for(const id of ['59372','59373','59374'])assert.match(detail,new RegExp('href="/images/art/'+id+'\\.webp"'));
+ for(const id of ['59387','59373','59374'])assert.match(detail,new RegExp('href="/images/art/'+id+'\\.webp"'));
  for(const colour of ['#D8AA45','#B87532','#777344','#A28C76','#49382C'])assert.ok(detail.includes(colour));
  assert.doesNotMatch(detail,/Add collection to basket|£|Golden Hour|Quiet Horizons/);
  assert.equal((detail.match(/class="aperture"/g)||[]).length,3);

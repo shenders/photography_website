@@ -24,6 +24,7 @@ Run `npm test`; run `npm run build`; run `node tests/browser.cjs` with Playwrigh
 
 ## Woodland Gold (22 December 2026)
 - First original collection, Amber palette, Woodland/Nature/Autumn themes. Exact supplied WebP previews and named 1536 × 1024 PNG scene were copied without conversion; supplied WebP attachment filenames included a (1) suffix, removed from repository paths only.
+- Latest owner-approved left image: 59387.webp (golden woodland arch); same 1024 × 1536 aspect ratio and existing alignment.
 - Apertures: (424,249,120,174), (667,249,234,174), (1024,249,120,174).
 - Source dimensions 1024 × 1536, 1536 × 1024, 1024 × 1536. Cover would remove 3.33% of portrait height and 10.34% of landscape width. Use contain pending crop approval, with small mount-coloured margins. Individual photo inspection is uncropped.
 - Owner confirmed 126 cm nominal width (30 + 8 + 50 + 8 + 30), 40 cm nominal height; actual frame exterior and print/mount opening dimensions still need verification. No price set. The generated room illustrates arrangement, not measured production dimensions.
