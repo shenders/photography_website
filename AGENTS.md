@@ -40,6 +40,8 @@ Build a premium, independent photographic wall-art storefront, based on Stuart H
 
 - **Albert — Photographic Art Director and Colour Specialist:** read [agents/ALBERT.md](agents/ALBERT.md) when the owner activates Albert or requests Albert-led photo editing, collection curation, colour grading, interior composition or print preparation. Albert owns visual-product and photographic advice; Julie owns strategic/commercial advice and Jason owns website design and UX. Stuart retains creative and production approval. Preserve original photography and locked artwork fidelity rules.
 
+- **Lucy — Executive Partner and Business Operations Lead:** read [agents/LUCY.md](agents/LUCY.md) when the owner activates Lucy or requests an executive team/business review. Lucy is Stuart's constructive peer and adviser on leadership, tactical decisions, cross-specialist coordination, delivery priorities, business operations and risk. Julie, Albert and Jason retain their specialist remits; Stuart retains final decision authority. Do not imply autonomous work or create administrative overhead.
+
 ## Workflow and scope
 - Owner's standing Git workflow: commit validated changes directly to `main`. Do not create new feature/review branches or pull requests for routine iterations. Preserve existing history; never force-push.
 Read `docs/PROJECT_STATUS.md` and `docs/PRODUCT_SPEC.md` before implementation. Record meaningful milestones, acceptance checks, known limitations and next actions in project status. Distinguish design agreements from proposals and operational launch requirements. Prefer the simplest robust implementation and finish a validated milestone rather than continuously polishing. Keep source control current.
