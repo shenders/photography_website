@@ -145,3 +145,18 @@ p{font-weight:400}
  .theme-home h2{margin:0 0 2px;font-size:1.05rem}
  .theme-links{gap:0 20px}
 }
+
+
+/* Original collections: the artworks remain full-aspect-ratio and can be opened individually. */
+.named-palette{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:5px 12px;font-size:.71rem;color:var(--muted)}
+.named-palette li{display:flex;align-items:center;gap:5px}
+.named-palette li span{display:inline-block;width:13px;height:13px;border:1px solid #0002;border-radius:2px}
+.aperture{background:#e4d9c6}
+.card-price{font-size:.8rem;white-space:normal;text-align:right;font-weight:400;max-width:11ch}
+.availability{font-weight:700;color:var(--ink);font-size:.93rem}
+.artwork-image{overflow:hidden;background:#f1ebe1;min-width:0}
+.artwork-image:hover{outline:1px solid var(--muted);outline-offset:2px}
+.photo-link{display:inline-flex;align-items:center;min-height:44px;font-size:.8rem;text-decoration:underline;text-underline-offset:3px}
+.photographs{padding-top:8px}
+.layout-frame{background:#49382c;border:1px solid #49382c}
+@media(max-width:760px){.artwork-grid{grid-template-columns:1fr}.artwork-image{aspect-ratio:4/3}.photographs{padding-top:0}}

@@ -4,17 +4,18 @@ import {readFile} from 'node:fs/promises';
 import {activePalettes,collectionsForPalette,activeThemes,collectionsForTheme,validThemeTags,layoutBounds,validLayout,validAperture,apertureStyle,frameCompatible,addCollection,normalizeBasket,basketTotal} from '../src/model.mjs';
 const catalogue=JSON.parse(await readFile('data/catalogue.json','utf8'));
 const scenes=JSON.parse(await readFile('data/scenes.json','utf8'));
+const demo=JSON.parse(await readFile('data/demo-catalogue.json','utf8')).collections;
 const {prints,collections}=catalogue,find=id=>prints.find(p=>p.id===id);
 test('palette discovery shows only palette groups with collections',()=>{
- assert.deepEqual(activePalettes(catalogue).map(p=>p.id),['amber','sage']);
- assert.deepEqual(collectionsForPalette(collections,'amber').map(c=>c.id),['golden-hour']);
+ assert.deepEqual(activePalettes(catalogue).map(p=>p.id),['amber']);
+ assert.deepEqual(collectionsForPalette(collections,'amber').map(c=>c.id),['woodland-gold']);
  assert.equal(collectionsForPalette(collections,'slate').length,0);
 });
 test('themes are optional, support multiple subject tags and hide empty categories',()=>{
  const active=activeThemes(catalogue).map(t=>t.id);
- assert.deepEqual(active,['mountains','coastal','woodland','architecture','countryside']);
- assert.deepEqual(collectionsForTheme(collections,'coastal').map(c=>c.id),['golden-hour']);
- assert.deepEqual(collectionsForTheme(collections,'woodland'),collectionsForTheme(collections,'coastal'));
+ assert.deepEqual(active,['woodland','nature','autumn']);
+ assert.deepEqual(collectionsForTheme(collections,'nature').map(c=>c.id),['woodland-gold']);
+ assert.deepEqual(collectionsForTheme(collections,'woodland'),collectionsForTheme(collections,'nature'));
  assert.equal(collectionsForTheme(collections,'cityscapes').length,0);
  const untagged={...collections[0],themeIds:undefined};
  assert.ok(validThemeTags(untagged,catalogue.themes));
@@ -28,9 +29,9 @@ test('themes are optional, support multiple subject tags and hide empty categori
 });
 test('fixed products are complete collection designs, not options',()=>{
  assert.equal(catalogue.sizes,undefined);assert.equal(catalogue.finishes,undefined);
- for(const c of collections){assert.ok(validLayout(c.members));assert.ok(c.price>0);assert.ok(c.frameFinish);assert.ok(c.mount);assert.ok(c.members.every(m=>find(m.printId)))}
- assert.deepEqual(layoutBounds(collections[0].members),{width:92,height:32});
- assert.deepEqual(layoutBounds(collections[1].members),{width:68,height:22});
+ for(const c of collections){assert.ok(validLayout(c.members));assert.equal(c.price,null);assert.ok(c.frameFinish);assert.ok(c.mount);assert.ok(c.members.every(m=>find(m.printId)))}
+ assert.deepEqual(layoutBounds(collections[0].members),{width:126,height:40});
+ assert.deepEqual(collections[0].members.map(m=>m.x),[0,38,96]);
  assert.equal(validLayout([{...collections[0].members[0]},{...collections[0].members[1],x:2}]),false);
 });
 test('layout allows different print sizes with physical frame dimensions and spacing',()=>{
@@ -44,18 +45,25 @@ test('aperture validation and normalised CSS',()=>{
 });
 test('every collection fits mapped room and print orientations',()=>{
  for(const s of scenes){assert.ok(s.apertures.length);for(const a of s.apertures)assert.ok(validAperture(a))}
- for(const c of collections){assert.ok(frameCompatible(scenes.find(s=>s.id===c.scene),c.members.map(m=>find(m.printId))));assert.ok(c.members.every(m=>(m.width>m.height?'Landscape':'Portrait')===find(m.printId).orientation))}
+ for(const c of collections){assert.ok(frameCompatible(scenes.find(s=>s.id===c.scene),c.members.map(m=>find(m.printId))));assert.ok(c.members.every(m=>(m.frameWidth>m.frameHeight?'Landscape':'Portrait')===find(m.printId).orientation))}
 });
 test('basket stores only collection IDs and quantity, aggregating identical sets',()=>{
- const a=addCollection([],'golden-hour',collections),b=addCollection(a,'golden-hour',collections),c=addCollection(b,'quiet-horizons',collections);
- assert.deepEqual(a,[{id:'golden-hour',quantity:1}]);assert.deepEqual(c,[{id:'golden-hour',quantity:2},{id:'quiet-horizons',quantity:1}]);assert.equal(basketTotal(c,collections),440);
+ const a=addCollection([],'golden-hour',demo),b=addCollection(a,'golden-hour',demo),c=addCollection(b,'quiet-horizons',demo);
+ assert.deepEqual(a,[{id:'golden-hour',quantity:1}]);assert.deepEqual(c,[{id:'golden-hour',quantity:2},{id:'quiet-horizons',quantity:1}]);assert.equal(basketTotal(c,demo),440);
 });
 test('basket discards obsolete products and ignores arbitrary prices or configuration',()=>{
  const raw=[{id:'ochre-arch',quantity:1},{id:'golden-hour',quantity:2,price:1,finish:'black'},{id:'quiet-horizons',quantity:-1},null,{id:'golden-hour',quantity:1}];
- assert.deepEqual(normalizeBasket(raw,collections),[{id:'golden-hour',quantity:3}]);assert.equal(basketTotal(raw,collections),495);
+ assert.deepEqual(normalizeBasket(raw,demo),[{id:'golden-hour',quantity:3}]);assert.equal(basketTotal(raw,demo),495);
  assert.deepEqual(normalizeBasket({},collections),[]);
 });
-test('all PNG assets are genuine PNG and have expected dimensions and orientation',async()=>{
- for(const p of prints){const b=await readFile('public'+p.image);assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(b.readUInt32BE(16)>b.readUInt32BE(20)?'Landscape':'Portrait',p.orientation)}
- for(const s of scenes){const b=await readFile('public'+s.image);assert.equal(b.readUInt32BE(16),s.width);assert.equal(b.readUInt32BE(20),s.height)}
+test('unpriced originals cannot enter the basket, including injected stored items',()=>{
+ assert.deepEqual(addCollection([],'woodland-gold',collections),[]);
+ assert.deepEqual(normalizeBasket([{id:'woodland-gold',quantity:2}],collections),[]);
+ assert.equal(basketTotal([{id:'woodland-gold',quantity:2}],collections),0);
+});
+test('real photo and scene files have exact formats and dimensions',async()=>{
+ for(const p of prints){const b=await readFile('public'+p.image);assert.equal(b.subarray(0,4).toString(),'RIFF');assert.equal(b.subarray(8,12).toString(),'WEBP');assert.equal(p.pixelWidth>p.pixelHeight?'Landscape':'Portrait',p.orientation)}
+ const c=collections[0],s=scenes.find(s=>s.id===c.scene),b=await readFile('public'+s.image);
+ assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(b.readUInt32BE(16),1536);assert.equal(b.readUInt32BE(20),1024);
+ assert.deepEqual(s.apertures.map(a=>[a.x*s.width,a.y*s.height,a.w*s.width,a.h*s.height]),[[424,249,120,174],[667,249,234,174],[1024,249,120,174]]);
 });

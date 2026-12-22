@@ -1,3 +1,4 @@
+export const isPriced = c => Number.isFinite(c.price) && c.price > 0;
 export const money = n => new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n);
 export const validAperture = a => [a.x,a.y,a.w,a.h].every(Number.isFinite) && a.x>=0 && a.y>=0 && a.w>0 && a.h>0 && a.x+a.w<=1.000001 && a.y+a.h<=1.000001 && ['cover','contain'].includes(a.fit);
 export const apertureStyle = a => `left:${a.x*100}%;top:${a.y*100}%;width:${a.w*100}%;height:${a.h*100}%`;
@@ -15,7 +16,7 @@ export function layoutBounds(members){
 }
 export function validLayout(members){
  if(!Array.isArray(members)||members.length<2)return false;
- return members.every((m,i)=>[m.x,m.y,m.width,m.height,m.frameWidth,m.frameHeight].every(Number.isFinite)&&m.x>=0&&m.y>=0&&m.width>0&&m.height>0&&m.frameWidth>=m.width&&m.frameHeight>=m.height&&members.every((n,j)=>i===j||m.x+m.frameWidth<=n.x||n.x+n.frameWidth<=m.x||m.y+m.frameHeight<=n.y||n.y+n.frameHeight<=m.y));
+ return members.every((m,i)=>[m.x,m.y,m.frameWidth,m.frameHeight].every(Number.isFinite)&&m.x>=0&&m.y>=0&&m.frameWidth>0&&m.frameHeight>0&&((m.width===null&&m.height===null)||([m.width,m.height].every(Number.isFinite)&&m.width>0&&m.height>0&&m.frameWidth>=m.width&&m.frameHeight>=m.height))&&members.every((n,j)=>i===j||m.x+m.frameWidth<=n.x||n.x+n.frameWidth<=m.x||m.y+m.frameHeight<=n.y||n.y+n.frameHeight<=m.y));
 }
 export function frameCompatible(scene,prints){
  return scene.apertures.length===prints.length && scene.apertures.every((a,i)=>((a.w*scene.width)/(a.h*scene.height)>1?'Landscape':'Portrait')===prints[i].orientation);
@@ -25,7 +26,7 @@ export function normalizeBasket(raw,collections){
  if(!Array.isArray(raw))return [];
  const counts=new Map();
  for(const item of raw){
-  if(!item||!collections.some(c=>c.id===item.id)||!Number.isInteger(item.quantity)||item.quantity<1)continue;
+  if(!item||!collections.some(c=>c.id===item.id&&isPriced(c))||!Number.isInteger(item.quantity)||item.quantity<1)continue;
   counts.set(item.id,Math.min(99,(counts.get(item.id)||0)+item.quantity));
  }
  return [...counts].map(([id,quantity])=>({id,quantity}));
@@ -36,3 +37,4 @@ export function addCollection(items,id,collections){
 export function basketTotal(items,collections){
  return normalizeBasket(items,collections).reduce((total,item)=>total+collections.find(c=>c.id===item.id).price*item.quantity,0);
 }
+

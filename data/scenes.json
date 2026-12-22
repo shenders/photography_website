@@ -1,7 +1,7 @@
 [
   {
     "id": "pair-oak",
-    "name": "Linen wall \u00b7 landscape pair",
+    "name": "Linen wall · landscape pair",
     "tags": [
       "linen",
       "sage"
@@ -30,7 +30,7 @@
   },
   {
     "id": "mixed-oak",
-    "name": "Warm living room \u00b7 mixed trio",
+    "name": "Warm living room · mixed trio",
     "tags": [
       "amber",
       "terracotta"
@@ -66,7 +66,7 @@
   },
   {
     "id": "single-sage",
-    "name": "Sage wall \u00b7 portrait",
+    "name": "Sage wall · portrait",
     "tags": [
       "sage",
       "linen"
@@ -88,7 +88,7 @@
   },
   {
     "id": "single-linen",
-    "name": "Linen wall \u00b7 landscape",
+    "name": "Linen wall · landscape",
     "tags": [
       "linen",
       "amber"
@@ -105,6 +105,43 @@
         "w": 0.490234375,
         "h": 0.4814453125,
         "fit": "cover"
+      }
+    ]
+  },
+  {
+    "id": "woodland-gold-room",
+    "name": "Woodland Gold · walnut living room",
+    "tags": [
+      "amber",
+      "woodland",
+      "scandinavian"
+    ],
+    "finish": "walnut",
+    "status": "published",
+    "image": "/images/scenes/woodland-gold.png",
+    "width": 1536,
+    "height": 1024,
+    "apertures": [
+      {
+        "x": 0.2760416666666667,
+        "y": 0.2431640625,
+        "w": 0.078125,
+        "h": 0.169921875,
+        "fit": "contain"
+      },
+      {
+        "x": 0.4342447916666667,
+        "y": 0.2431640625,
+        "w": 0.15234375,
+        "h": 0.169921875,
+        "fit": "contain"
+      },
+      {
+        "x": 0.6666666666666666,
+        "y": 0.2431640625,
+        "w": 0.078125,
+        "h": 0.169921875,
+        "fit": "contain"
       }
     ]
   }

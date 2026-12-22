@@ -8,8 +8,8 @@ execFileSync(process.execPath,['scripts/build.mjs']);
 execFileSync(process.execPath,['scripts/build.mjs','--studio']);
 async function walk(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())out.push(...await walk(p));else out.push(p)}return out}
 const files=await walk('dist'),pages=files.filter(p=>p.endsWith('index.html'));
-test('fourteen public pages with metadata and working internal links',async()=>{
- assert.equal(pages.length,14);
+test('ten public pages with metadata and working internal links',async()=>{
+ assert.equal(pages.length,10);
  for(const page of pages){
   const html=await readFile(page,'utf8');
   assert.match(html,/<h1>/);assert.match(html,/<meta name="description"/);assert.match(html,/noindex,nofollow/);
@@ -22,15 +22,15 @@ test('fourteen public pages with metadata and working internal links',async()=>{
 });
 test('home directs to palette; palette links to complete collections only',async()=>{
  const html=await readFile('dist/index.html','utf8');assert.match(html,/A world of places\.<br> A spectrum of colours\./);assert.match(html,/href="#palettes"/);
- const amber=await readFile('dist/spectrum/amber/index.html','utf8');assert.match(amber,/href="\/collections\/golden-hour\//);assert.doesNotMatch(amber,/href="\/collections\/quiet-horizons\//);
- const detail=await readFile('dist/collections/golden-hour/index.html','utf8');assert.match(detail,/92 × 32 cm/);assert.match(detail,/Add collection to basket/);assert.match(detail,/£165/);assert.doesNotMatch(detail,/<select|<input/);
+ const amber=await readFile('dist/spectrum/amber/index.html','utf8');assert.match(amber,/href="\/collections\/woodland-gold\//);assert.doesNotMatch(amber,/href="\/collections\/quiet-horizons\//);
+ const detail=await readFile('dist/collections/woodland-gold/index.html','utf8');assert.match(detail,/126 × 40 cm/);assert.doesNotMatch(detail,/Add collection to basket|£/);assert.match(detail,/Price to be confirmed/);assert.doesNotMatch(detail,/<select|<input/);
 });
 test('scene editor is excluded from public build but retained in separate local studio output',async()=>{
  assert.ok(!files.some(f=>/scene-studio|studio\.mjs|scenes\.json/.test(f)));const html=await readFile('dist-studio/scene-studio/index.html','utf8');assert.match(html,/src="\/studio.mjs"/);
  assert.match(await readFile('dist/_redirects','utf8'),/\/prints\/\* \/spectrum\//);
 });
-test('build preserves all artwork and room PNG bytes exactly',async()=>{
- for(const file of files.filter(p=>p.startsWith('dist/images/')&&p.endsWith('.png'))){
+test('build preserves all artwork and room image bytes exactly',async()=>{
+ for(const file of files.filter(p=>p.startsWith('dist/images/')&&/\.(png|webp)$/.test(p))){
   const sum=b=>createHash('sha256').update(b).digest('hex');
   assert.equal(sum(await readFile(file)),sum(await readFile(file.replace('dist/','public/'))));
  }
@@ -41,15 +41,15 @@ test('collection-led homepage avoids repeated room imagery and introduces the fo
  assert.equal((home.match(/class="scene"/g)||[]).length,1);
  assert.match(home,/Photographic wall art,<br> curated through colour/);
  assert.match(home,/physicist involves studying spectra/);
- assert.match(home,/Illustrative collection/);
+ assert.match(home,/Digitally styled interior/);
  assert.match(home,/href="\/spectrum\/amber\/"/);
- assert.match(home,/href="\/spectrum\/sage\/"/);
+ assert.doesNotMatch(home,/href="\/spectrum\/sage\/"/);
  assert.doesNotMatch(home,/Featured collections|href="\/spectrum\/azure\/"/);
- for(const id of ['golden-hour','quiet-horizons']){
+ for(const id of ['woodland-gold']){
   const detail=await readFile('dist/collections/'+id+'/index.html','utf8');
   assert.match(detail,/Why these colours work together/);
   assert.match(detail,/In your home/);
-  assert.match(detail,/Design notes for this illustrative collection/);
+  assert.match(detail,/Original photographs in a digitally styled interior/);
  }
 });
 
@@ -95,4 +95,15 @@ test('theme discovery is subordinate to palette and each populated tag links to 
  assert.equal(pages.filter(p=>p.startsWith('dist/collections/')).length,catalogue.collections.length);
  const themeSection=home.split('id="themes"')[1].split('</section>')[0];
  assert.doesNotMatch(themeSection,/<img|class="button"|class="scene"/);
+});
+
+
+test('Woodland Gold is the only public product and original photographs are directly inspectable',async()=>{
+ const catalogue=JSON.parse(await readFile('dist/data/catalogue.json','utf8'));
+ assert.deepEqual(catalogue.collections.map(c=>c.id),['woodland-gold']);
+ const detail=await readFile('dist/collections/woodland-gold/index.html','utf8');
+ for(const id of ['59372','59373','59374'])assert.match(detail,new RegExp('href="/images/art/'+id+'\\.webp"'));
+ for(const colour of ['#D8AA45','#B87532','#777344','#A28C76','#49382C'])assert.ok(detail.includes(colour));
+ assert.doesNotMatch(detail,/Add collection to basket|£|Golden Hour|Quiet Horizons/);
+ assert.equal((detail.match(/class="aperture"/g)||[]).length,3);
 });

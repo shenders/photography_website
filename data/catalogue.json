@@ -5,11 +5,11 @@
       "name": "Amber",
       "description": "Golden light, honeyed stone and autumn leaves.",
       "colours": [
-        "#d69b42",
-        "#bd752e",
-        "#9e6d43",
-        "#74623d",
-        "#e9cfaa"
+        "#D8AA45",
+        "#B87532",
+        "#777344",
+        "#A28C76",
+        "#49382C"
       ]
     },
     {
@@ -75,220 +75,103 @@
   ],
   "prints": [
     {
-      "id": "golden-woodland",
-      "title": "Golden Woodland",
-      "location": "England",
-      "subject": "Nature",
-      "mood": "Warm",
-      "orientation": "Landscape",
-      "palette": [
-        "amber",
-        "terracotta"
-      ],
-      "image": "/images/art/amber-forest.png",
-      "description": "Golden leaves and a quiet woodland path, bringing the warmth of autumn indoors.",
-      "colours": [
-        "#e7ad45",
-        "#b87527",
-        "#86632b",
-        "#493b27",
-        "#302c20"
-      ]
-    },
-    {
-      "id": "ochre-arch",
-      "title": "Ochre Arch",
-      "location": "Portugal",
-      "subject": "Architecture",
-      "mood": "Warm",
+      "id": "woodland-gold-left",
+      "title": "Left photograph",
+      "subject": "Woodland",
       "orientation": "Portrait",
-      "palette": [
-        "amber",
-        "linen"
-      ],
-      "image": "/images/art/amber-arch.png",
-      "description": "Architectural symmetry, honeyed stone and a glimpse of blue sky.",
-      "colours": [
-        "#e7d6bd",
-        "#c99338",
-        "#b67a3c",
-        "#a89e80",
-        "#8aa7ba"
-      ]
+      "image": "/images/art/59372.webp",
+      "originalPhotography": true,
+      "pixelWidth": 1024,
+      "pixelHeight": 1536,
+      "alt": "Soft golden sunlight filtering between woodland tree trunks"
     },
     {
-      "id": "last-light",
-      "title": "Last Light",
-      "location": "Atlantic Coast",
-      "subject": "Coast",
-      "mood": "Warm",
+      "id": "woodland-gold-centre",
+      "title": "Centre photograph",
+      "subject": "Woodland",
       "orientation": "Landscape",
-      "palette": [
-        "amber",
-        "terracotta",
-        "azure"
-      ],
-      "image": "/images/art/amber-coast.png",
-      "description": "The last warm light of the day against a soft, blue-grey sea.",
-      "colours": [
-        "#edbc93",
-        "#d08c68",
-        "#aa6955",
-        "#758594",
-        "#374f60"
-      ]
+      "image": "/images/art/59373.webp",
+      "originalPhotography": true,
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "alt": "A woodland path carpeted in golden autumn leaves"
     },
     {
-      "id": "quiet-hills",
-      "title": "Quiet Hills",
-      "location": "England",
-      "subject": "Nature",
-      "mood": "Calm",
-      "orientation": "Landscape",
-      "palette": [
-        "sage",
-        "linen"
-      ],
-      "image": "/images/art/sage-hills.png",
-      "description": "Soft layers of rolling hills in the gentlest tones of green.",
-      "colours": [
-        "#dfdfce",
-        "#abb79a",
-        "#82946c",
-        "#5a7056",
-        "#b8b5a1"
-      ]
-    },
-    {
-      "id": "still-water",
-      "title": "Still Water",
-      "location": "Alps",
-      "subject": "Nature",
-      "mood": "Calm",
-      "orientation": "Landscape",
-      "palette": [
-        "sage",
-        "azure",
-        "slate"
-      ],
-      "image": "/images/art/sage-lake.png",
-      "description": "An alpine horizon softened by mist and reflected in still water.",
-      "colours": [
-        "#c2c8c3",
-        "#97a9a6",
-        "#718b8b",
-        "#4d6870",
-        "#354e53"
-      ]
-    },
-    {
-      "id": "blue-hour",
-      "title": "Blue Hour",
-      "location": "Europe",
-      "subject": "Architecture",
-      "mood": "Atmospheric",
+      "id": "woodland-gold-right",
+      "title": "Right photograph",
+      "subject": "Woodland",
       "orientation": "Portrait",
-      "palette": [
-        "slate",
-        "azure",
-        "linen"
-      ],
-      "image": "/images/art/slate-city.png",
-      "description": "A quiet street where the cool colours of evening meet the warmth of window light.",
-      "colours": [
-        "#bdad96",
-        "#85949d",
-        "#657989",
-        "#455967",
-        "#293943"
-      ]
+      "image": "/images/art/59374.webp",
+      "originalPhotography": true,
+      "pixelWidth": 1024,
+      "pixelHeight": 1536,
+      "alt": "Sunlight through an autumn canopy beside dark evergreen trees"
     }
   ],
   "collections": [
     {
-      "id": "golden-hour",
-      "title": "Golden Hour",
+      "id": "woodland-gold",
+      "title": "Woodland Gold",
       "palette": "amber",
-      "description": "Different places. One palette. Golden woodland, ochre architecture and the warmth of a coastal sunset.",
+      "description": "Three original autumn woodland photographs, brought together through honeyed light, burnt amber leaves and quiet olive tones. A warm, tranquil and inviting collection for contemporary Scandinavian interiors.",
       "members": [
         {
-          "printId": "golden-woodland",
-          "width": 30,
-          "height": 20,
-          "frameWidth": 32,
-          "frameHeight": 22,
+          "printId": "woodland-gold-left",
+          "width": null,
+          "height": null,
+          "frameWidth": 30,
+          "frameHeight": 40,
           "x": 0,
-          "y": 7
-        },
-        {
-          "printId": "ochre-arch",
-          "width": 20,
-          "height": 30,
-          "frameWidth": 22,
-          "frameHeight": 32,
-          "x": 35,
           "y": 0
         },
         {
-          "printId": "last-light",
-          "width": 30,
-          "height": 20,
-          "frameWidth": 32,
-          "frameHeight": 22,
-          "x": 60,
-          "y": 7
+          "printId": "woodland-gold-centre",
+          "width": null,
+          "height": null,
+          "frameWidth": 50,
+          "frameHeight": 40,
+          "x": 38,
+          "y": 0
+        },
+        {
+          "printId": "woodland-gold-right",
+          "width": null,
+          "height": null,
+          "frameWidth": 30,
+          "frameHeight": 40,
+          "x": 96,
+          "y": 0
         }
       ],
-      "scene": "mixed-oak",
-      "price": 165,
-      "frameFinish": "Natural oak",
-      "mount": "No mount",
+      "scene": "woodland-gold-room",
+      "price": null,
+      "originalPhotography": true,
+      "frameFinish": "IKEA RÖDALM walnut-effect",
+      "mount": "Light mount (preview)",
+      "spacing": 8,
+      "dimensionStatus": "Nominal frame sizes; verify actual outer measurements and print openings before sale.",
+      "colourNames": [
+        "Honey gold",
+        "Burnt amber",
+        "Woodland olive",
+        "Warm taupe",
+        "Dark walnut"
+      ],
       "designNotes": {
-        "harmony": "Golden highlights and ochre tones connect the woodland, architecture and coast. Cooler touches in the sky and water provide contrast, while the portrait in the centre gives the two landscapes a balanced rhythm.",
-        "interior": "Try warm white walls, natural oak and soft cream textiles. The amber tones can introduce warmth to a neutral room without requiring every furnishing to match."
+        "harmony": "Honey gold and burnt amber connect the three photographs. Woodland olive and dark walnut provide depth, while warm taupe softens the arrangement. The wider central path leads the eye into the woodland, balanced by the two vertical views.",
+        "interior": "Designed for contemporary Scandinavian rooms with natural walnut, warm taupe walls, linen textiles and muted olive accents."
       },
       "themeIds": [
-        "coastal",
         "woodland",
-        "architecture"
-      ]
-    },
-    {
-      "id": "quiet-horizons",
-      "title": "Quiet Horizons",
-      "palette": "sage",
-      "description": "A calming pair of soft, natural landscapes, connected by muted greens and blue-grey.",
-      "members": [
-        {
-          "printId": "quiet-hills",
-          "width": 30,
-          "height": 20,
-          "frameWidth": 32,
-          "frameHeight": 22,
-          "x": 0,
-          "y": 0
-        },
-        {
-          "printId": "still-water",
-          "width": 30,
-          "height": 20,
-          "frameWidth": 32,
-          "frameHeight": 22,
-          "x": 36,
-          "y": 0
-        }
+        "nature",
+        "autumn"
       ],
-      "scene": "pair-oak",
-      "price": 110,
-      "frameFinish": "Natural oak",
-      "mount": "No mount",
-      "designNotes": {
-        "harmony": "Muted greens and blue-grey connect the hills and lake, while soft light and low contrast keep the two photographs visually gentle. Their matching landscape formats create a quiet, even arrangement.",
-        "interior": "Try linen, pale oak and muted green or stone-coloured walls. The subdued palette is a considered option for spaces where you prefer a softer atmosphere."
-      },
-      "themeIds": [
-        "mountains",
-        "countryside"
+      "colours": [
+        "#D8AA45",
+        "#B87532",
+        "#777344",
+        "#A28C76",
+        "#49382C"
       ]
     }
   ],
@@ -322,6 +205,16 @@
       "id": "countryside",
       "name": "Countryside",
       "description": "Collections featuring rural landscapes."
+    },
+    {
+      "id": "nature",
+      "name": "Nature",
+      "description": "Collections featuring nature."
+    },
+    {
+      "id": "autumn",
+      "name": "Autumn",
+      "description": "Collections featuring autumn."
     }
   ]
 }
