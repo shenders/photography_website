@@ -4,3 +4,84 @@
 @media(max-width:350px){.wrap{width:calc(100% - 28px)}.logo{width:135px}.header-inner{gap:8px}.header-inner nav{max-width:84px}.artwork-grid{grid-template-columns:1fr}}
 /* Local-only scene editor. */
 .intro{margin-bottom:24px}.intro p{margin-top:10px}.editor-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:26px}.editor-image{position:relative;touch-action:none;user-select:none;background:var(--linen);min-height:100px}.editor-image img{width:100%;height:auto;pointer-events:none}.editor-box{position:absolute;border:2px solid #ab5f16;background:#f9ba4428;display:grid;place-items:center;font-weight:bold;color:#222;pointer-events:none}.editor-fields{display:grid;gap:12px}.geometry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:1px solid var(--line);margin-top:10px}.geometry input{width:100%}label{display:grid;gap:6px;font-size:.85rem;font-weight:600}#editor-preview{margin-top:12px}@media(max-width:760px){.editor-grid{grid-template-columns:1fr}}
+
+/* Jason: collection-first, science-inspired direction. The type and colour
+   system supports the photography rather than competing with it. */
+:root{--paper:#fcfbf8;--linen:#f2eee7;--line:#dedbd3;--ink:#292d2b;--muted:#5f635c}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;font-weight:500;letter-spacing:-.035em;line-height:1.18}
+h1{font-size:clamp(1.9rem,3.1vw,2.8rem)}
+h2{font-size:clamp(1.35rem,2vw,1.8rem)}
+h3{font-size:1.16rem;letter-spacing:-.015em}
+.header-inner{min-height:76px}
+.logo{width:232px}
+.hero{background:var(--paper);padding:32px 0 24px}
+.hero-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.55fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.hero-copy h1{font-size:clamp(1rem,1.35vw,1.25rem);font-weight:400;line-height:1.5;letter-spacing:-.015em;color:var(--muted)}
+.hero-copy .hero-product{font-size:clamp(1.55rem,2.25vw,2.15rem);line-height:1.22;color:var(--ink);font-weight:500;letter-spacing:-.035em;margin:16px 0 12px;max-width:none}
+.hero-copy .hero-description{font-size:1rem;line-height:1.6;margin:0 0 22px;max-width:28ch}
+.hero-image .scene{box-shadow:none;border-radius:2px}
+.hero-image figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;font-size:.8rem;margin-top:10px}
+.hero-image figcaption strong{font-weight:600}
+.hero-image figcaption a:hover,.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.preview-caption{font-size:.75rem}
+.button{border-radius:3px;font-size:.87rem;font-weight:600;gap:12px}
+.section{padding:38px 0}
+.spectrum-home{padding:24px 0 34px}
+.spectrum-home .wrap{border-top:1px solid var(--line);padding-top:25px}
+.section-sub{margin:7px 0 20px;font-size:.95rem}
+.palette-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:26px}
+.palette-tile{border:0;background:none;padding:0 0 6px;min-width:0}
+.palette-tile:hover .palette-label h3{text-decoration:underline;text-underline-offset:4px}
+.palette-tile .swatches{margin:0 0 9px;gap:0;border-radius:3px;overflow:hidden}
+.palette-tile .swatch{height:30px;border-radius:0}
+.palette-label h3{font-size:1.05rem;font-weight:600}
+.palette-label span{font-size:1.1rem}
+.palette-tile p{margin:3px 0 0;font-size:.85rem}
+.founder-section{padding:0 0 40px}
+.founder-grid,.notes-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:32px;align-items:start;border-top:1px solid var(--line);padding-top:28px}
+.founder-copy{max-width:64ch}
+.founder-copy p,.notes-grid p{line-height:1.65}
+.founder-signature{font-size:.83rem;margin-top:12px;color:var(--ink);font-weight:600}
+.text-link{display:inline-block;font-size:.86rem;margin-top:8px;min-height:44px;padding:10px 0}
+.detail-info h1{font-size:clamp(2rem,3.2vw,2.8rem)}
+.design-notes{padding:0 0 34px}
+.notes-grid .swatches{margin-top:15px;height:18px}
+.notes-grid .swatch{height:18px}
+.notes-grid h3{margin:16px 0 6px}
+.sample-note{margin-top:12px}
+.card-info h3{font-size:1.25rem}
+.basket-info>a{font:500 1.15rem Arial,Helvetica,sans-serif}
+.footer{background:var(--paper);padding:23px 0}
+.narrow h2{font-size:1.4rem}
+@media(max-width:760px){
+ .header-inner{min-height:68px}
+ .logo{width:clamp(142px,43vw,205px)}
+ .hero{padding:24px 0 16px}
+ .hero-grid{grid-template-columns:1fr;gap:19px}
+ .hero-copy h1{font-size:.95rem;line-height:1.4;letter-spacing:0}
+ .hero-copy h1 br{display:none}
+ .hero-copy .hero-product{font-size:1.65rem;margin:8px 0;line-height:1.18}
+ .hero-copy .hero-product br{display:none}
+ .hero-copy .hero-description{font-size:.92rem;margin:0 0 14px;max-width:38ch;line-height:1.45}
+ .hero-image figcaption{font-size:.77rem}
+ .section{padding:28px 0}
+ .spectrum-home{padding:14px 0 28px}
+ .spectrum-home .wrap{padding-top:20px}
+ .palette-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .palette-tile{padding:0 0 6px}
+ .palette-tile .swatch{height:26px}
+ .palette-tile .swatches{margin-bottom:6px}
+ .palette-tile h3{font-size:1rem}
+ .palette-tile p{font-size:.79rem;line-height:1.4}
+ .founder-section,.design-notes{padding:0 0 26px}
+ .founder-grid,.notes-grid{grid-template-columns:1fr;gap:10px;padding-top:22px}
+ .founder-copy p,.notes-grid p{font-size:.93rem}
+ .founder-copy .founder-signature{font-size:.83rem}
+ .detail-info h1{font-size:2rem}
+ .card-info h3{font-size:1.2rem}
+}
+@media(max-width:350px){
+ .logo{width:135px}
+ .hero-copy .hero-product{font-size:1.5rem}
+ .hero-copy h1{font-size:.88rem}
+}
