@@ -37,6 +37,7 @@ Build a premium, independent photographic wall-art storefront, based on Stuart H
 - **Jason — Lead Web Design and User Experience Director:** read [agents/JASON.md](agents/JASON.md) when the owner activates Jason or requests a Jason-led design review. Jason owns visual hierarchy, typography, graphic design, responsive usability and clear collection-led presentation; the locked commercial and brand rules continue to apply.
 
 ## Workflow and scope
+- Owner's standing Git workflow: commit validated changes directly to `main`. Do not create new feature/review branches or pull requests for routine iterations. Preserve existing history; never force-push.
 Read `docs/PROJECT_STATUS.md` and `docs/PRODUCT_SPEC.md` before implementation. Record meaningful milestones, acceptance checks, known limitations and next actions in project status. Distinguish design agreements from proposals and operational launch requirements. Prefer the simplest robust implementation and finish a validated milestone rather than continuously polishing. Keep source control current.
 
 Do not acquire domains, subscribe to paid services, activate payments, publish a public storefront, or send print orders without explicit owner authorisation. The repository is public: never commit originals, customer data, account secrets or private information. Use suitable approved low-resolution catalogue derivatives for public previews and protected originals for fulfilment. Domain and trademark clearance remain unverified.
