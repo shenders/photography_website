@@ -25,7 +25,7 @@ test('public pages with metadata and working internal links',async()=>{
 test('home directs to palette; palette links to complete collections only',async()=>{
  const html=await readFile('dist/index.html','utf8');assert.match(html,/A world of places\.<br> A spectrum of colours\./);assert.match(html,/href="#palettes"/);
  const amber=await readFile('dist/spectrum/amber/index.html','utf8');assert.match(amber,/href="\/collections\/woodland-gold\//);assert.doesNotMatch(amber,/href="\/collections\/quiet-horizons\//);
- const detail=await readFile('dist/collections/woodland-gold/index.html','utf8');assert.match(detail,/126 × 40 cm/);assert.doesNotMatch(detail,/Add collection to basket|£/);assert.match(detail,/Price to be confirmed/);assert.doesNotMatch(detail,/<select|<input/);
+ const detail=await readFile('dist/collections/woodland-gold/index.html','utf8');assert.match(detail,/132 × 42 cm/);assert.doesNotMatch(detail,/Add collection to basket|£/);assert.match(detail,/Price to be confirmed/);assert.doesNotMatch(detail,/<select|<input/);
 });
 test('scene editor is excluded from public build but retained in separate local studio output',async()=>{
  assert.ok(!files.some(f=>/scene-studio|studio\.mjs|scenes\.json/.test(f)));const html=await readFile('dist-studio/scene-studio/index.html','utf8');assert.match(html,/src="\/studio.mjs"/);
@@ -104,7 +104,7 @@ test('Woodland Gold is the only public product and original photographs are dire
  const catalogue=JSON.parse(await readFile('dist/data/catalogue.json','utf8'));
  assert.deepEqual(catalogue.collections.map(c=>c.id),['woodland-gold']);
  const detail=await readFile('dist/collections/woodland-gold/index.html','utf8');
- for(const id of ['59387','59373','59374'])assert.match(detail,new RegExp('href="/images/art/'+id+'\\.webp"'));
+ for(const id of ['IMG_1770','IMG_1776','IMG_1787'])assert.match(detail,new RegExp('href="/images/art/'+id+'\\.webp"'));
  for(const colour of ['#D8AA45','#B87532','#777344','#A28C76','#49382C'])assert.ok(detail.includes(colour));
  assert.doesNotMatch(detail,/Add collection to basket|£|Golden Hour|Quiet Horizons/);
  assert.equal((detail.match(/class="aperture"/g)||[]).length,3);

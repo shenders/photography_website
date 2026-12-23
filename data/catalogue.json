@@ -79,10 +79,10 @@
       "title": "Left photograph",
       "subject": "Woodland",
       "orientation": "Portrait",
-      "image": "/images/art/59387.webp",
+      "image": "/images/art/IMG_1770.webp",
       "originalPhotography": true,
-      "pixelWidth": 1024,
-      "pixelHeight": 1536,
+      "pixelWidth": 1535,
+      "pixelHeight": 2048,
       "alt": "Golden autumn leaves arching over a winding woodland path"
     },
     {
@@ -90,10 +90,10 @@
       "title": "Centre photograph",
       "subject": "Woodland",
       "orientation": "Landscape",
-      "image": "/images/art/59373.webp",
+      "image": "/images/art/IMG_1776.webp",
       "originalPhotography": true,
-      "pixelWidth": 1536,
-      "pixelHeight": 1024,
+      "pixelWidth": 2048,
+      "pixelHeight": 1535,
       "alt": "A woodland path carpeted in golden autumn leaves"
     },
     {
@@ -101,10 +101,10 @@
       "title": "Right photograph",
       "subject": "Woodland",
       "orientation": "Portrait",
-      "image": "/images/art/59374.webp",
+      "image": "/images/art/IMG_1787.webp",
       "originalPhotography": true,
-      "pixelWidth": 1024,
-      "pixelHeight": 1536,
+      "pixelWidth": 1535,
+      "pixelHeight": 2048,
       "alt": "Sunlight through an autumn canopy beside dark evergreen trees"
     }
   ],
@@ -119,28 +119,34 @@
           "printId": "woodland-gold-left",
           "width": null,
           "height": null,
-          "frameWidth": 30,
-          "frameHeight": 40,
+          "frameWidth": 32,
+          "frameHeight": 42,
           "x": 0,
-          "y": 0
+          "y": 0,
+          "nominalFrameWidth": 30,
+          "nominalFrameHeight": 40
         },
         {
           "printId": "woodland-gold-centre",
           "width": null,
           "height": null,
-          "frameWidth": 50,
-          "frameHeight": 40,
-          "x": 38,
-          "y": 0
+          "frameWidth": 52,
+          "frameHeight": 42,
+          "x": 40,
+          "y": 0,
+          "nominalFrameWidth": 50,
+          "nominalFrameHeight": 40
         },
         {
           "printId": "woodland-gold-right",
           "width": null,
           "height": null,
-          "frameWidth": 30,
-          "frameHeight": 40,
-          "x": 96,
-          "y": 0
+          "frameWidth": 32,
+          "frameHeight": 42,
+          "x": 100,
+          "y": 0,
+          "nominalFrameWidth": 30,
+          "nominalFrameHeight": 40
         }
       ],
       "scene": "woodland-gold-room",
@@ -149,7 +155,7 @@
       "frameFinish": "IKEA RÖDALM walnut-effect",
       "mount": "Light mount (preview)",
       "spacing": 8,
-      "dimensionStatus": "Nominal frame sizes; verify actual outer measurements and print openings before sale.",
+      "dimensionStatus": "Exterior frame dimensions from the supplier. Final print and mount fit to be confirmed; room and mount are illustrative.",
       "colourNames": [
         "Honey gold",
         "Burnt amber",
@@ -172,7 +178,8 @@
         "#777344",
         "#A28C76",
         "#49382C"
-      ]
+      ],
+      "dimensionBasis": "exterior"
     }
   ],
   "themes": [

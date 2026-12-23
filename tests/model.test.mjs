@@ -30,8 +30,8 @@ test('themes are optional, support multiple subject tags and hide empty categori
 test('fixed products are complete collection designs, not options',()=>{
  assert.equal(catalogue.sizes,undefined);assert.equal(catalogue.finishes,undefined);
  for(const c of collections){assert.ok(validLayout(c.members));assert.equal(c.price,null);assert.ok(c.frameFinish);assert.ok(c.mount);assert.ok(c.members.every(m=>find(m.printId)))}
- assert.deepEqual(layoutBounds(collections[0].members),{width:126,height:40});
- assert.deepEqual(collections[0].members.map(m=>m.x),[0,38,96]);
+ assert.deepEqual(layoutBounds(collections[0].members),{width:132,height:42});
+ assert.deepEqual(collections[0].members.map(m=>m.x),[0,40,100]);
  assert.equal(validLayout([{...collections[0].members[0]},{...collections[0].members[1],x:2}]),false);
 });
 test('layout allows different print sizes with physical frame dimensions and spacing',()=>{
@@ -86,4 +86,13 @@ test('location discovery joins photos and canonical collections across several p
  assert.ok(!validLocationData({...data,locations:[{...places[0],latitude:91},...places.slice(1)]}));
  assert.ok(!validLocationData({...data,prints:[{id:'p',locationIds:['unknown']}]}));
  assert.ok(!validLocationData({...data,locations:[...places,places[0]]}));
+});
+
+test('approved Woodland Gold crops retain the left-centre-right order and complete composition',()=>{
+ const c=collections[0];
+ assert.deepEqual(c.members.map(m=>find(m.printId).image),['/images/art/IMG_1770.webp','/images/art/IMG_1776.webp','/images/art/IMG_1787.webp']);
+ assert.deepEqual(c.members.map(m=>[m.nominalFrameWidth,m.nominalFrameHeight]),[[30,40],[50,40],[30,40]]);
+ assert.deepEqual(c.members.slice(1).map((m,i)=>m.x-c.members[i].x-c.members[i].frameWidth),[8,8]);
+ for(const p of prints)assert.ok(Math.abs(p.pixelWidth/p.pixelHeight-(p.orientation==='Portrait'?3/4:4/3))<0.001);
+ assert.ok(scenes.find(s=>s.id===c.scene).apertures.every(a=>a.fit==='contain'));
 });

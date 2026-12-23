@@ -19,12 +19,12 @@ const base='http://127.0.0.1:4173';
    async function layout(){for(const img of await page.locator('img').all())await img.scrollIntoViewIfNeeded();await page.waitForLoadState('networkidle');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');assert.ok(await page.evaluate(()=>[...document.images].filter(i=>!i.hidden&&i.getBoundingClientRect().width>0).every(i=>i.complete&&i.naturalWidth>0)),'Broken image')}
    await open('/');assert.match((await page.locator('h1').innerText()).replace(/\s+/g,' '),/A world of places\. A spectrum of colours\./);assert.equal(await page.locator('.hero .scene').count(),1);assert.ok(await page.evaluate(()=>document.fonts.check('400 16px Montserrat')&&document.fonts.check('700 16px Montserrat')));assert.match(await page.locator('.hero-copy h1').evaluate(e=>getComputedStyle(e).fontFamily),/Montserrat/);assert.equal(await page.locator('.palette-tile').count(),1);assert.equal(await page.locator('#themes a').count(),3);assert.ok(await page.evaluate(()=>document.querySelector('#palettes').getBoundingClientRect().bottom<=document.querySelector('#themes').getBoundingClientRect().top));assert.ok(await page.locator('.hero-copy h1').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)<=21));await layout();await page.screenshot({path:'test-results/'+name+'-home.png',fullPage:true});
    await page.locator('a[href="#palettes"]').click();await page.locator('a[href="/spectrum/amber/"]').click();await page.waitForURL('**/spectrum/amber/');assert.equal(await page.locator('.collection-card').count(),1);
-   await page.locator('.collection-card a').click();await page.waitForURL('**/collections/woodland-gold/');assert.equal(await page.locator('h1').innerText(),'Woodland Gold');assert.equal(await page.locator('select').count(),0);assert.match(await page.locator('.spec-list').innerText(),/126 × 40 cm/);await layout();
+   await page.locator('.collection-card a').click();await page.waitForURL('**/collections/woodland-gold/');assert.equal(await page.locator('h1').innerText(),'Woodland Gold');assert.equal(await page.locator('select').count(),0);assert.match(await page.locator('.spec-list').innerText(),/132 × 42 cm/);await layout();
    await page.screenshot({path:'test-results/'+name+'-collection.png',fullPage:true});
    assert.equal(await page.locator('#add-collection').count(),0);
    assert.match(await page.locator('.availability').innerText(),/Price to be confirmed/);
    assert.equal(await page.locator('.artwork-image').count(),3);
-   for (const position of ['59387','59373','59374']) {
+   for (const position of ['IMG_1770','IMG_1776','IMG_1787']) {
     await page.locator('.artwork-image[href="/images/art/'+position+'.webp"]').click();
     await page.waitForURL('**/images/art/'+position+'.webp');
     await page.goBack();

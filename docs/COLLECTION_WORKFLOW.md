@@ -10,7 +10,7 @@ The public catalogue is data-driven. A collection is one fixed design; palette a
 
 ## 2. Map the room
 - Add a scene record in `data/scenes.json`: name, stable ID, dimensions, image URL, tags, finish and ordered openings.
-- From pixel coordinates (x, y, w, h), divide x/w by scene width and y/h by height. Use `fit: "contain"` by default. Only use `cover` if the owner has explicitly approved the crop. For a centred crop, compare source and aperture ratios and record the lost fraction per axis. Never stretch. The original photo remains uncropped in the individual viewer.
+- From pixel coordinates (x, y, w, h), divide x/w by scene width and y/h by height. Use `fit: "contain"` by default. Only use `cover` if the owner has explicitly approved the crop. For a centred crop, compare source and aperture ratios and record the lost fraction per axis. Never stretch. The individual viewer shows the complete owner-approved preview without further cropping.
 - Run `npm run dev:studio` and open /scene-studio/ locally. Load or upload the empty PNG, inspect/edit rectangles, select each photograph in its correct left-to-right position, choose fit and save a browser-local draft. Transfer approved geometry to scenes.json. The studio is not deployed publicly.
 
 ## 3. Add the product
@@ -24,8 +24,8 @@ Run `npm test`; run `npm run build`; run `node tests/browser.cjs` with Playwrigh
 
 ## Woodland Gold (22 December 2026)
 - First original collection, Amber palette, Woodland/Nature/Autumn themes. Exact supplied WebP previews and named 1536 × 1024 PNG scene were copied without conversion; supplied WebP attachment filenames included a (1) suffix, removed from repository paths only.
-- Latest owner-approved left image: 59387.webp (golden woodland arch); same 1024 × 1536 aspect ratio and existing alignment.
+- 23 December: owner supplied replacement crops, ordered left to right as IMG_1770.webp (golden arch), IMG_1776.webp (wide woodland path), IMG_1787.webp (sunburst beside evergreen). Exact supplied bytes; no additional crop, grading or regeneration.
 - Apertures: (424,249,120,174), (667,249,234,174), (1024,249,120,174).
-- Source dimensions 1024 × 1536, 1536 × 1024, 1024 × 1536. Cover would remove 3.33% of portrait height and 10.34% of landscape width. Use contain pending crop approval, with small mount-coloured margins. Individual photo inspection is uncropped.
-- Owner confirmed 126 cm nominal width (30 + 8 + 50 + 8 + 30), 40 cm nominal height; actual frame exterior and print/mount opening dimensions still need verification. No price set. The generated room illustrates arrangement, not measured production dimensions.
+- Current preview dimensions 1535 × 2048, 2048 × 1535, 1535 × 2048 (approximately 3:4 / 4:3 / 3:4). Retain contain and original room coordinates; portrait apertures have small mount-coloured margins. Individual inspection shows the entire supplied crop.
+- Supplier specifications checked 23 December: [nominal 30 × 40 portrait RÖDALM](https://www.ikea.com/gb/en/p/roedalm-frame-walnut-effect-60548921/) has 32 × 42 cm exterior, 20 × 29 cm mount opening, 21 × 30 cm recommended mounted print; [nominal 50 × 40 landscape RÖDALM](https://www.ikea.com/gb/en/p/roedalm-frame-walnut-effect-10548914/) has 52 × 42 cm exterior, 39 × 29 cm mount opening, 40 × 30 cm recommended mounted print. Owner-approved 8 cm gaps yield 126 × 40 cm nominal, 132 × 42 cm exterior footprint. Use exterior layout dimensions and preserve nominal frame sizes separately. Stock portrait mounts are narrower than the supplied 3:4 crops: confirm custom mount or crop approval before production; leave actual print dimensions null. No price set. Room mock-up remains illustrative, not a measured production diagram.
 - Prior generated sample catalogue is archived in data/demo-catalogue.json and is not public or purchasable. Existing sample backgrounds remain available for internal studio reference.

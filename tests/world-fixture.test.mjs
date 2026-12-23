@@ -21,7 +21,7 @@ test('world build connects multiple locations to the same collection and support
   for(const id of ['fixture-one','fixture-two','fixture-photo'])assert.match(hub,new RegExp('href="/world/'+id+'/'));
   assert.doesNotMatch(hub,/fixture-empty/);
   for(const id of ['fixture-one','fixture-two']){
-   const page=await read('world/'+id+'/index.html');assert.match(page,/href="\/collections\/woodland-gold\//);assert.match(page,/href="\/images\/art\/59387.webp"/);
+   const page=await read('world/'+id+'/index.html');assert.match(page,/href="\/collections\/woodland-gold\//);assert.match(page,/href="\/images\/art\/IMG_1770.webp"/);
   }
   const portfolio=await read('world/fixture-photo/index.html');assert.match(portfolio,/Individual photographs are not available to purchase/);assert.doesNotMatch(portfolio,/collection-card|basket.*submit/);
   const product=await read('collections/woodland-gold/index.html');assert.match(product,/href="\/world\/fixture-one\//);assert.match(product,/href="\/world\/fixture-two\//);
