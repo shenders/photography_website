@@ -175,6 +175,14 @@ test('room colour preview is opt-in and uses dimension-matched separate masks',a
  const room=sceneData.find(s=>s.id==='woodland-gold-room');
  for(const region of room.colourPreview){
   assert.ok(detail.includes('data-mask="'+region.mask+'"'));
+  assert.equal(region.presets.length,14);
+  assert.equal(new Set(region.presets.map(p=>p.hex)).size,14);
+  assert.equal(new Set(region.presets.map(p=>p.label)).size,14);
+  for(const preset of region.presets){
+   assert.match(preset.hex,/^#[0-9a-f]{6}$/i);
+   assert.ok(detail.includes('data-colour="'+preset.hex+'" aria-label="'+region.label+': '+preset.label+'"'));
+  }
+  assert.ok(region.presets.some(p=>p.label==='Purple'));
   const mask=await readFile('dist'+region.mask,'utf8');
   assert.match(mask,new RegExp('width="'+room.width+'" height="'+room.height+'"'));
   assert.match(mask,/<mask /);

@@ -156,20 +156,56 @@
             "hex": "#ede7dc"
           },
           {
+            "label": "Cream",
+            "hex": "#d8c6a8"
+          },
+          {
+            "label": "Taupe",
+            "hex": "#ab9382"
+          },
+          {
+            "label": "Grey",
+            "hex": "#a5a4a0"
+          },
+          {
+            "label": "Charcoal",
+            "hex": "#575653"
+          },
+          {
+            "label": "Brown",
+            "hex": "#8c6d58"
+          },
+          {
             "label": "Sage",
             "hex": "#a1ad96"
+          },
+          {
+            "label": "Teal",
+            "hex": "#518b8a"
           },
           {
             "label": "Blue",
             "hex": "#687f91"
           },
           {
-            "label": "Cream",
-            "hex": "#d8c6a8"
+            "label": "Yellow",
+            "hex": "#e4c56f"
           },
           {
-            "label": "Charcoal",
-            "hex": "#575653"
+            "label": "Terracotta",
+            "hex": "#b96b52"
+          },
+          {
+            "label": "Red",
+            "hex": "#a34e4b"
+          },
+          {
+            "label": "Pink",
+            "hex": "#d5a6ae"
+          },
+          {
+            "label": "Purple",
+            "hex": "#ad95b8"
           }
         ]
       },
@@ -180,6 +216,10 @@
         "reference": "#b9a38d",
         "presets": [
           {
+            "label": "White",
+            "hex": "#f0ede7"
+          },
+          {
             "label": "Light linen",
             "hex": "#d4c7b4"
           },
@@ -188,16 +228,48 @@
             "hex": "#92918c"
           },
           {
+            "label": "Black",
+            "hex": "#353333"
+          },
+          {
+            "label": "Tan",
+            "hex": "#af794f"
+          },
+          {
+            "label": "Brown",
+            "hex": "#79513b"
+          },
+          {
             "label": "Green",
             "hex": "#727c58"
+          },
+          {
+            "label": "Teal",
+            "hex": "#387b7c"
           },
           {
             "label": "Blue",
             "hex": "#344f68"
           },
           {
-            "label": "Tan",
-            "hex": "#af794f"
+            "label": "Purple",
+            "hex": "#785582"
+          },
+          {
+            "label": "Pink",
+            "hex": "#c18b9e"
+          },
+          {
+            "label": "Burgundy",
+            "hex": "#843d4b"
+          },
+          {
+            "label": "Mustard",
+            "hex": "#c69a3c"
+          },
+          {
+            "label": "Burnt orange",
+            "hex": "#bb6540"
           }
         ]
       }
