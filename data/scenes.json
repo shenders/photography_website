@@ -148,7 +148,7 @@
       {
         "id": "wall",
         "label": "Wall colour",
-        "mask": "/masks/woodland-gold/wall.svg",
+        "mask": "/masks/woodland-gold/wall-v2.svg",
         "reference": "#ab9382",
         "presets": [
           {
@@ -212,7 +212,7 @@
       {
         "id": "sofa",
         "label": "Sofa colour",
-        "mask": "/masks/woodland-gold/sofa.svg",
+        "mask": "/masks/woodland-gold/sofa-v2.svg",
         "reference": "#b9a38d",
         "presets": [
           {

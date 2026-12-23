@@ -30,10 +30,17 @@ const base='http://127.0.0.1:4173';
    await wall.click();await canvas.waitFor({state:'visible'});
    const pixel=(x,y)=>canvas.evaluate((c,[x,y])=>Array.from(c.getContext('2d').getImageData(x,y,1,1).data),[x,y]);
    const wallPixel=await pixel(800,100),sofaBefore=await pixel(830,700),frameBefore=await pixel(390,215);
+   // Regression: back/seat upholstery around the scatter cushions and arm under the throw must recolour.
+   const changedPoints=[[330,595],[350,811],[440,601],[1338,739],[1400,810]];
+   const protectedPoints=[[340,700],[500,700],[1260,810],[1475,740]];
+   const changedBefore=await Promise.all(changedPoints.map(([x,y])=>pixel(x,y)));
+   const protectedBefore=await Promise.all(protectedPoints.map(([x,y])=>pixel(x,y)));
    await panel.getByRole('button',{name:'Sofa colour: Blue'}).click();
    await page.waitForFunction(before=>{const ctx=document.querySelector('.colour-canvas').getContext('2d');return JSON.stringify(Array.from(ctx.getImageData(830,700,1,1).data))!==JSON.stringify(before)},sofaBefore);
    assert.deepEqual(await pixel(800,100),wallPixel);
    assert.deepEqual(await pixel(390,215),frameBefore);
+   for(const [i,[x,y]] of changedPoints.entries())assert.notDeepEqual(await pixel(x,y),changedBefore[i],'Uncoloured upholstery at '+x+','+y);
+   for(const [i,[x,y]] of protectedPoints.entries())assert.deepEqual(await pixel(x,y),protectedBefore[i],'Recoloured accessory at '+x+','+y);
    assert.equal(await wall.getAttribute('aria-pressed'),'true');
    await layout();await page.screenshot({path:'test-results/'+name+'-room-colours.png',fullPage:true});
    await panel.locator('[data-reset-colours]').click();assert.equal(await canvas.isVisible(),false);

@@ -187,5 +187,10 @@ test('room colour preview is opt-in and uses dimension-matched separate masks',a
   assert.match(mask,new RegExp('width="'+room.width+'" height="'+room.height+'"'));
   assert.match(mask,/<mask /);
   assert.equal(mask,await readFile('public'+region.mask,'utf8'));
+  assert.match(region.mask,/-v2\.svg$/);
  }
+ const wall=await readFile('dist'+room.colourPreview.find(r=>r.id==='wall').mask,'utf8');
+ const sofa=await readFile('dist'+room.colourPreview.find(r=>r.id==='sofa').mask,'utf8');
+ const silhouette=sofa.match(/<path fill="white" d="([^"]+)"/)[1];
+ assert.ok(wall.includes('<path fill="black" d="'+silhouette+'"/>'),'Wall and sofa share the exact boundary');
 });
