@@ -36,6 +36,8 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 
 - 23 December: replaced all three photo previews with owner-supplied 3:4 / 4:3 crops (left IMG_1770, centre IMG_1776, right IMG_1787). Exact bytes and same composition order; no additional crop. Retained the illustrative room mapping. Verified supplier-listed frame exterior dimensions; 8 cm gaps now give 132 × 42 cm physical footprint (126 × 40 nominal). Centre stock mount matches 4:3 print; portrait stock mount is narrower than 3:4, so final print and mount fit still needs confirmation. See COLLECTION_WORKFLOW.md.
 
+- Owner approved symmetric cropping behind the included IKEA mounts. Updated all three room apertures to cover, with centred extra scaling to approximate the proposed physical print overlap (9 × 12 inch portraits and 16 × 12 inch centre, visible openings 20 × 29 and 39 × 29 cm respectively). Arrangement diagram uses the same crop; individual photo links and source bytes unchanged. Candidate sizes remain provisional until proofing.
+
 ## Explore the World — editorial location discovery (23 December 2026)
 - Added a subordinate homepage invitation and global navigation to a dedicated map, accessible location list, populated location pages, optional place stories, complete collection cards and uncropped editorial photo links. Locations can link to several collections; collections can appear at several places without duplicate products. No standalone sales.
 - Locally hosted Natural Earth public-domain basemap; no map service, API key, tracking or map runtime dependency. Data-driven location tags; publish only confirmed places with tagged photography or a collection.
@@ -48,7 +50,7 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 ## Validation and outstanding blocker
 - 23/23 automated tests pass, including 12 public preview routes (11 without the team page), identical product cards across both discovery paths, three direct photo links, exact aperture geometry, asset byte equality, studio/public separation, fixed layout, price-null basket protection, world map routes, founder team reference and removal option, and fixture-based multi-place/portfolio-only routing, and previous priced basket logic against archived examples. Source snapshot built locally from current GitHub files; old unused sample binary assets were not fetched for local visual testing. Original WebP/PNG Git blob hashes match local files.
 - Browser acceptance was attempted using Playwright but the browser executable is missing; system Chromium is also absent and cloud browser cannot reach local loopback. Updated browser suite targets 1440/390/320 px and checks all routes, photographs, overflow and disabled purchasing. Actual desktop/mobile visual sign-off remains outstanding.
-- No commercial launch, payments, orders or DNS changes. Price, proof prints and final print/mount fit are outstanding; no further website crop applied.
+- No commercial launch, payments, orders or DNS changes. Price, proof prints and final print/mount fit are outstanding; centred website mount crop approved; source files unmodified.
 
 ## Highest-priority next action
 Confirm the photographic location of Woodland Gold, then review the deployed preview on desktop and mobile. Verify physical print/mount fit (particularly the portraits) before production. No feature expansion is necessary.

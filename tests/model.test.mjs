@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {activePalettes,collectionsForPalette,activeThemes,collectionsForTheme,validThemeTags,layoutBounds,validLayout,validAperture,apertureStyle,frameCompatible,addCollection,normalizeBasket,basketTotal} from '../src/model.mjs';
+import {activePalettes,collectionsForPalette,activeThemes,collectionsForTheme,validThemeTags,layoutBounds,validLayout,validAperture,apertureStyle,mountPreviewScale,frameCompatible,addCollection,normalizeBasket,basketTotal} from '../src/model.mjs';
 const catalogue=JSON.parse(await readFile('data/catalogue.json','utf8'));
 const scenes=JSON.parse(await readFile('data/scenes.json','utf8'));
 const demo=JSON.parse(await readFile('data/demo-catalogue.json','utf8')).collections;
@@ -94,5 +94,10 @@ test('approved Woodland Gold crops retain the left-centre-right order and comple
  assert.deepEqual(c.members.map(m=>[m.nominalFrameWidth,m.nominalFrameHeight]),[[30,40],[50,40],[30,40]]);
  assert.deepEqual(c.members.slice(1).map((m,i)=>m.x-c.members[i].x-c.members[i].frameWidth),[8,8]);
  for(const p of prints)assert.ok(Math.abs(p.pixelWidth/p.pixelHeight-(p.orientation==='Portrait'?3/4:4/3))<0.001);
- assert.ok(scenes.find(s=>s.id===c.scene).apertures.every(a=>a.fit==='contain'));
+ assert.ok(scenes.find(s=>s.id===c.scene).apertures.every(a=>a.fit==='cover'));
+ assert.deepEqual(c.members.map(m=>m.mountOpening),[{width:20,height:29},{width:39,height:29},{width:20,height:29}]);
+ assert.deepEqual(c.members.map(m=>m.candidatePrint),[{widthInches:9,heightInches:12},{widthInches:16,heightInches:12},{widthInches:9,heightInches:12}]);
+ assert.ok(Math.abs(mountPreviewScale(c.members[0])-30.48/29)<1e-9);
+ assert.ok(Math.abs(mountPreviewScale(c.members[1])-40.64/39)<1e-9);
+ assert.equal(mountPreviewScale({}),1);
 });

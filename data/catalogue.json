@@ -124,7 +124,15 @@
           "x": 0,
           "y": 0,
           "nominalFrameWidth": 30,
-          "nominalFrameHeight": 40
+          "nominalFrameHeight": 40,
+          "mountOpening": {
+            "width": 20,
+            "height": 29
+          },
+          "candidatePrint": {
+            "widthInches": 9,
+            "heightInches": 12
+          }
         },
         {
           "printId": "woodland-gold-centre",
@@ -135,7 +143,15 @@
           "x": 40,
           "y": 0,
           "nominalFrameWidth": 50,
-          "nominalFrameHeight": 40
+          "nominalFrameHeight": 40,
+          "mountOpening": {
+            "width": 39,
+            "height": 29
+          },
+          "candidatePrint": {
+            "widthInches": 16,
+            "heightInches": 12
+          }
         },
         {
           "printId": "woodland-gold-right",
@@ -146,16 +162,24 @@
           "x": 100,
           "y": 0,
           "nominalFrameWidth": 30,
-          "nominalFrameHeight": 40
+          "nominalFrameHeight": 40,
+          "mountOpening": {
+            "width": 20,
+            "height": 29
+          },
+          "candidatePrint": {
+            "widthInches": 9,
+            "heightInches": 12
+          }
         }
       ],
       "scene": "woodland-gold-room",
       "price": null,
       "originalPhotography": true,
       "frameFinish": "IKEA RÖDALM walnut-effect",
-      "mount": "Light mount (preview)",
+      "mount": "Light mount (included with frame)",
       "spacing": 8,
-      "dimensionStatus": "Exterior frame dimensions from the supplier. Final print and mount fit to be confirmed; room and mount are illustrative.",
+      "dimensionStatus": "Exterior frame dimensions from the supplier. Room preview shows centred mount cropping; final print fit to be checked with proof prints.",
       "colourNames": [
         "Honey gold",
         "Burnt amber",

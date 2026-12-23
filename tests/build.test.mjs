@@ -108,6 +108,11 @@ test('Woodland Gold is the only public product and original photographs are dire
  for(const colour of ['#D8AA45','#B87532','#777344','#A28C76','#49382C'])assert.ok(detail.includes(colour));
  assert.doesNotMatch(detail,/Add collection to basket|£|Golden Hour|Quiet Horizons/);
  assert.equal((detail.match(/class="aperture"/g)||[]).length,3);
+ const scene=detail.split('class="product-room"')[1].split('</figure>')[0];
+ assert.equal((scene.match(/object-fit:cover;object-position:center;transform:scale/g)||[]).length,3);
+ assert.match(detail,/20 × 29 cm visible opening/);assert.match(detail,/39 × 29 cm visible opening/);
+ const individual=detail.split('class="artwork-grid"')[1].split('</section>')[0];
+ assert.doesNotMatch(individual,/transform:scale|object-fit:cover/);
 });
 
 test('world discovery follows themes and only publishes populated, tagged places',async()=>{

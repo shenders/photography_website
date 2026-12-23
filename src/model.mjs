@@ -14,6 +14,13 @@ export function validThemeTags(collection,themes){
 export function layoutBounds(members){
  return {width:Math.max(...members.map(m=>m.x+m.frameWidth)), height:Math.max(...members.map(m=>m.y+m.frameHeight))};
 }
+// Cover the opening first, then simulate the extra overlap from an oversized print.
+export function mountPreviewScale(m){
+ if(!m.mountOpening||!m.candidatePrint)return 1;
+ const {width,height}=m.mountOpening;
+ const {widthInches,heightInches}=m.candidatePrint;
+ return Math.max(1,Math.min(widthInches*2.54/width,heightInches*2.54/height));
+}
 export function validLayout(members){
  if(!Array.isArray(members)||members.length<2)return false;
  return members.every((m,i)=>[m.x,m.y,m.frameWidth,m.frameHeight].every(Number.isFinite)&&m.x>=0&&m.y>=0&&m.frameWidth>0&&m.frameHeight>0&&((m.width===null&&m.height===null)||([m.width,m.height].every(Number.isFinite)&&m.width>0&&m.height>0&&m.frameWidth>=m.width&&m.frameHeight>=m.height))&&members.every((n,j)=>i===j||m.x+m.frameWidth<=n.x||n.x+n.frameWidth<=m.x||m.y+m.frameHeight<=n.y||n.y+n.frameHeight<=m.y));
