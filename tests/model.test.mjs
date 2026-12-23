@@ -101,3 +101,25 @@ test('approved Woodland Gold crops retain the left-centre-right order and comple
  assert.ok(Math.abs(mountPreviewScale(c.members[1])-40.64/39)<1e-9);
  assert.equal(mountPreviewScale({}),1);
 });
+
+test('room colour masks preserve untouched pixels, independent regions and shading',async()=>{
+ const {colourPixel,applyMaskedColour}=await import('../src/room-colours.mjs');
+ const original=new Uint8ClampedArray([171,147,130,255,100,90,80,255,220,200,180,255,171,147,130,255]);
+ const result=new Uint8ClampedArray(original);
+ const wallMask=new Uint8ClampedArray([0,0,0,255,0,0,0,255,0,0,0,0,0,0,0,0]);
+ const sofaMask=new Uint8ClampedArray([0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0]);
+ applyMaskedColour(original,result,wallMask,'#ab9382','#a1ad96');
+ assert.deepEqual([...result.slice(0,3)],[161,173,150]);
+ assert.ok(result[4]<result[0]);
+ assert.deepEqual(result.slice(8),original.slice(8));
+ const first=result.slice(0,8);
+ applyMaskedColour(original,result,sofaMask,'#b9a38d','#344f68');
+ assert.deepEqual(result.slice(0,8),first);
+ assert.notDeepEqual(result.slice(8,12),original.slice(8,12));
+ assert.deepEqual(result.slice(12),original.slice(12));
+ assert.deepEqual(colourPixel(171,147,130,'#ab9382','#a1ad96'),[161,173,150]);
+ // Partial mask coverage blends rather than producing hard or fully tinted edges.
+ const soft=new Uint8ClampedArray(original);wallMask[3]=128;
+ applyMaskedColour(original,soft,wallMask,'#ab9382','#a1ad96');
+ assert.ok(soft[0]>161&&soft[0]<171);
+});

@@ -25,7 +25,7 @@ test('public pages with metadata and working internal links',async()=>{
 test('home directs to palette; palette links to complete collections only',async()=>{
  const html=await readFile('dist/index.html','utf8');assert.match(html,/A world of places\.<br> A spectrum of colours\./);assert.match(html,/href="#palettes"/);
  const amber=await readFile('dist/spectrum/amber/index.html','utf8');assert.match(amber,/href="\/collections\/woodland-gold\//);assert.doesNotMatch(amber,/href="\/collections\/quiet-horizons\//);
- const detail=await readFile('dist/collections/woodland-gold/index.html','utf8');assert.match(detail,/132 × 42 cm/);assert.doesNotMatch(detail,/Add collection to basket|£/);assert.match(detail,/Price to be confirmed/);assert.doesNotMatch(detail,/<select|<input/);
+ const detail=await readFile('dist/collections/woodland-gold/index.html','utf8');assert.match(detail,/132 × 42 cm/);assert.doesNotMatch(detail,/Add collection to basket|£/);assert.match(detail,/Price to be confirmed/);assert.doesNotMatch(detail,/<select|<input(?! type="color")/);
 });
 test('scene editor is excluded from public build but retained in separate local studio output',async()=>{
  assert.ok(!files.some(f=>/scene-studio|studio\.mjs|scenes\.json/.test(f)));const html=await readFile('dist-studio/scene-studio/index.html','utf8');assert.match(html,/src="\/studio.mjs"/);
@@ -159,5 +159,25 @@ test('Woodland Gold displays the founder-approved three-paragraph description ex
  for(const page of pages){
   const html=await readFile(page,'utf8');
   assert.doesNotMatch(html,/Scandinavian interiors|honeyed light|tonal sophistication|thoughtfully curated|warm taupe softens/i);
+ }
+});
+
+test('room colour preview is opt-in and uses dimension-matched separate masks',async()=>{
+ const detail=await readFile('dist/collections/woodland-gold/index.html','utf8');
+ const home=await readFile('dist/index.html','utf8');
+ assert.match(detail,/<details class="room-colours" data-room-colours>/);
+ assert.match(detail,/Try it in your colours/);
+ assert.equal((detail.match(/<input type="color"/g)||[]).length,2);
+ assert.match(detail,/data-reset-colours/);
+ assert.match(detail,/class="colour-canvas" aria-hidden="true" hidden/);
+ assert.doesNotMatch(home,/data-room-colours|colour-canvas/);
+ const sceneData=JSON.parse(await readFile('data/scenes.json','utf8'));
+ const room=sceneData.find(s=>s.id==='woodland-gold-room');
+ for(const region of room.colourPreview){
+  assert.ok(detail.includes('data-mask="'+region.mask+'"'));
+  const mask=await readFile('dist'+region.mask,'utf8');
+  assert.match(mask,new RegExp('width="'+room.width+'" height="'+room.height+'"'));
+  assert.match(mask,/<mask /);
+  assert.equal(mask,await readFile('public'+region.mask,'utf8'));
  }
 });

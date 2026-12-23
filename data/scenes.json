@@ -143,6 +143,64 @@
         "h": 0.169921875,
         "fit": "cover"
       }
+    ],
+    "colourPreview": [
+      {
+        "id": "wall",
+        "label": "Wall colour",
+        "mask": "/masks/woodland-gold/wall.svg",
+        "reference": "#ab9382",
+        "presets": [
+          {
+            "label": "Warm white",
+            "hex": "#ede7dc"
+          },
+          {
+            "label": "Sage",
+            "hex": "#a1ad96"
+          },
+          {
+            "label": "Blue",
+            "hex": "#687f91"
+          },
+          {
+            "label": "Cream",
+            "hex": "#d8c6a8"
+          },
+          {
+            "label": "Charcoal",
+            "hex": "#575653"
+          }
+        ]
+      },
+      {
+        "id": "sofa",
+        "label": "Sofa colour",
+        "mask": "/masks/woodland-gold/sofa.svg",
+        "reference": "#b9a38d",
+        "presets": [
+          {
+            "label": "Light linen",
+            "hex": "#d4c7b4"
+          },
+          {
+            "label": "Grey",
+            "hex": "#92918c"
+          },
+          {
+            "label": "Green",
+            "hex": "#727c58"
+          },
+          {
+            "label": "Blue",
+            "hex": "#344f68"
+          },
+          {
+            "label": "Tan",
+            "hex": "#af794f"
+          }
+        ]
+      }
     ]
   }
 ]
