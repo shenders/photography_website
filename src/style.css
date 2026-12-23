@@ -219,3 +219,6 @@ p{font-weight:400}
 .team-card summary:focus-visible{outline:3px solid #a06a28;outline-offset:3px}
 .team-card .team-prompt{background:var(--linen);padding:12px;margin:0;overflow-wrap:anywhere;user-select:text}
 @media(max-width:760px){.team-grid{grid-template-columns:1fr}.team-card{padding:17px}.footer-links{flex-direction:column;gap:8px;align-items:flex-end}}
+
+/* Collection descriptions may contain multiple owner-written paragraphs. */
+.description p+p{margin-top:0.85em}

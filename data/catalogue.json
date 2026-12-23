@@ -3,7 +3,7 @@
     {
       "id": "amber",
       "name": "Amber",
-      "description": "Golden light, honeyed stone and autumn leaves.",
+      "description": "Golden yellows, autumn browns and warm earth colours.",
       "colours": [
         "#D8AA45",
         "#B87532",
@@ -15,7 +15,7 @@
     {
       "id": "sage",
       "name": "Sage",
-      "description": "Soft greens, quiet landscapes and natural textures.",
+      "description": "Soft greens and muted natural colours.",
       "colours": [
         "#c5c6ae",
         "#9ca78b",
@@ -27,7 +27,7 @@
     {
       "id": "azure",
       "name": "Azure",
-      "description": "Open skies, still water and cool horizons.",
+      "description": "Blues and blue-greens, like the sky and water.",
       "colours": [
         "#c1d1d2",
         "#92b1bd",
@@ -39,7 +39,7 @@
     {
       "id": "terracotta",
       "name": "Terracotta",
-      "description": "Sun-warmed clay, dusk and earthy reds.",
+      "description": "Warm reds, oranges and browns.",
       "colours": [
         "#e1ba9f",
         "#c78969",
@@ -51,7 +51,7 @@
     {
       "id": "slate",
       "name": "Slate",
-      "description": "Blue-hour streets, mountain silhouettes and shadow.",
+      "description": "Cool blues and greys.",
       "colours": [
         "#b6bfc4",
         "#8797a0",
@@ -63,7 +63,7 @@
     {
       "id": "linen",
       "name": "Linen",
-      "description": "Warm neutrals, soft light and pale architectural stone.",
+      "description": "Cream, beige and other light, warm colours.",
       "colours": [
         "#e8dfd1",
         "#d1c0a9",
@@ -113,7 +113,7 @@
       "id": "woodland-gold",
       "title": "Woodland Gold",
       "palette": "amber",
-      "description": "Three original autumn woodland photographs, brought together through honeyed light, burnt amber leaves and quiet olive tones. A warm, tranquil and inviting collection for contemporary Scandinavian interiors.",
+      "description": "Three autumn woodland photographs in walnut-effect frames.",
       "members": [
         {
           "printId": "woodland-gold-left",
@@ -179,7 +179,7 @@
       "frameFinish": "IKEA RÖDALM walnut-effect",
       "mount": "Light mount (included with frame)",
       "spacing": 8,
-      "dimensionStatus": "Exterior frame dimensions from the supplier. Room preview shows centred mount cropping; final print fit to be checked with proof prints.",
+      "dimensionStatus": "The frame sizes include the outer edges. The room image shows how the mounts cover the edges of the photographs. The print fit still needs to be checked.",
       "colourNames": [
         "Honey gold",
         "Burnt amber",
@@ -187,10 +187,6 @@
         "Warm taupe",
         "Dark walnut"
       ],
-      "designNotes": {
-        "harmony": "Honey gold and burnt amber connect the three photographs. Woodland olive and dark walnut provide depth, while warm taupe softens the arrangement. The wider central path leads the eye into the woodland, balanced by the two vertical views.",
-        "interior": "Designed for contemporary Scandinavian rooms with natural walnut, warm taupe walls, linen textiles and muted olive accents."
-      },
       "themeIds": [
         "woodland",
         "nature",
@@ -203,49 +199,54 @@
         "#A28C76",
         "#49382C"
       ],
-      "dimensionBasis": "exterior"
+      "dimensionBasis": "exterior",
+      "blurb": [
+        "What I like about these three photographs is that, although they're quite different, they share many of the same autumn colours. I've made a few adjustments to the colours in each photograph to help them work better together, without losing what I liked about the original pictures.",
+        "I've chosen the photograph with the sunlight coming through the trees as the larger central picture, with two smaller woodland scenes either side. The walnut-effect frames go particularly well with the golden yellows and browns in the photographs.",
+        "I think this collection would work really well above a sofa or in a dining room, particularly somewhere with light-coloured walls and wooden furniture."
+      ]
     }
   ],
   "themes": [
     {
       "id": "cityscapes",
       "name": "Cityscapes",
-      "description": "Collections featuring urban skylines and city scenes."
+      "description": "Photographs of cities and their skylines."
     },
     {
       "id": "mountains",
       "name": "Mountains",
-      "description": "Collections featuring mountain scenery."
+      "description": "Photographs of mountains."
     },
     {
       "id": "coastal",
       "name": "Coastal",
-      "description": "Collections featuring coastlines and seascapes."
+      "description": "Photographs of the coast and sea."
     },
     {
       "id": "woodland",
       "name": "Woodland",
-      "description": "Collections featuring woodland scenes."
+      "description": "Photographs of woods and forests."
     },
     {
       "id": "architecture",
       "name": "Architecture",
-      "description": "Collections featuring architectural subjects."
+      "description": "Photographs of buildings."
     },
     {
       "id": "countryside",
       "name": "Countryside",
-      "description": "Collections featuring rural landscapes."
+      "description": "Photographs of the countryside."
     },
     {
       "id": "nature",
       "name": "Nature",
-      "description": "Collections featuring nature."
+      "description": "Photographs of the natural world."
     },
     {
       "id": "autumn",
       "name": "Autumn",
-      "description": "Collections featuring autumn."
+      "description": "Photographs of autumn colours and scenes."
     }
   ],
   "locations": []

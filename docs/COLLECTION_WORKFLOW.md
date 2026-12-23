@@ -6,7 +6,7 @@ The public catalogue is data-driven. A collection is one fixed design; palette a
 - Obtain owner-approved, web-sized photo previews, preserving their supplied bytes and grading. Keep full-resolution/private originals outside the public Git repository.
 - Add preview files to `public/images/art/` with stable unique filenames. Record orientation, pixel dimensions, descriptive alt text and original-photography provenance in the associated `prints` records in `data/catalogue.json`.
 - Generate only the **empty** framed room in ChatGPT. Add the PNG unchanged to `public/images/scenes/`. The background is illustrative; do not generate or modify the artwork.
-- Record frame dimensions, spacing, actual print/mount sizes (or null if not confirmed), palette names and hex values, theme IDs, design notes and price (null until approved). Derive overall width from the frame layout; use nominal dimensions until actual outer-frame measurements have been verified.
+- Record frame dimensions, spacing, actual print/mount sizes (or null if not confirmed), palette names and hex values, theme IDs, owner-approved copy following BRAND_VOICE.md (optional blurb array for paragraphs) and price (null until approved). Derive overall width from the frame layout; use nominal dimensions until actual outer-frame measurements have been verified.
 
 ## 2. Map the room
 - Add a scene record in `data/scenes.json`: name, stable ID, dimensions, image URL, tags, finish and ordered openings.

@@ -41,17 +41,16 @@ test('build preserves all artwork and room image bytes exactly',async()=>{
 test('collection-led homepage avoids repeated room imagery and introduces the founder',async()=>{
  const home=await readFile('dist/index.html','utf8');
  assert.equal((home.match(/class="scene"/g)||[]).length,1);
- assert.match(home,/Photographic wall art,<br> curated through colour/);
- assert.match(home,/physicist involves studying spectra/);
- assert.match(home,/Digitally styled interior/);
+ assert.match(home,/Framed photographs,<br> chosen to work together/);
+ assert.match(home,/physicist and my work involves studying spectra/);
+ assert.match(home,/Digitally created room/);
  assert.match(home,/href="\/spectrum\/amber\/"/);
  assert.doesNotMatch(home,/href="\/spectrum\/sage\/"/);
  assert.doesNotMatch(home,/Featured collections|href="\/spectrum\/azure\/"/);
  for(const id of ['woodland-gold']){
   const detail=await readFile('dist/collections/'+id+'/index.html','utf8');
-  assert.match(detail,/Why these colours work together/);
-  assert.match(detail,/In your home/);
-  assert.match(detail,/Original photographs in a digitally styled interior/);
+  assert.match(detail,/Original photographs shown in a digitally created room/);
+  assert.doesNotMatch(detail,/Why these colours work together|Scandinavian interiors/);
  }
 });
 
@@ -144,5 +143,21 @@ test('preview team reference lists all six AI profiles with activation prompts',
  for(const name of ['Lucy','Julie','Albert','Jason','Rachel','Sophie']){
   assert.match(page,new RegExp('<h2>'+name+'</h2>'));
   assert.ok(page.includes('agents/'+name.toUpperCase()+'.md'));
+ }
+});
+
+test('Woodland Gold displays the founder-approved three-paragraph description exactly once',async()=>{
+ const data=JSON.parse(await readFile('data/catalogue.json','utf8'));
+ const c=data.collections.find(c=>c.id==='woodland-gold');
+ const detail=await readFile('dist/collections/woodland-gold/index.html','utf8');
+ assert.equal(c.blurb.length,3);
+ assert.match(c.blurb[0],/^What I like about these three photographs/);
+ assert.match(c.blurb[1],/^I've chosen the photograph with the sunlight/);
+ assert.match(c.blurb[2],/^I think this collection would work really well above a sofa/);
+ assert.ok(detail.includes('<div class="description">'+c.blurb.map(p=>'<p>'+p+'</p>').join('')+'</div>'));
+ for(const paragraph of c.blurb)assert.equal(detail.split(paragraph).length,2);
+ for(const page of pages){
+  const html=await readFile(page,'utf8');
+  assert.doesNotMatch(html,/Scandinavian interiors|honeyed light|tonal sophistication|thoughtfully curated|warm taupe softens/i);
  }
 });
