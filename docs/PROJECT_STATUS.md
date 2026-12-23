@@ -34,13 +34,18 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 
 - Owner-requested left photograph replacement: 59387.webp (golden woodland arch), exact supplied preview bytes, identical portrait dimensions and existing aperture fit. Centre and right images, palette and framing unchanged.
 
+## Explore the World — editorial location discovery (23 December 2026)
+- Added a subordinate homepage invitation and global navigation to a dedicated map, accessible location list, populated location pages, optional place stories, complete collection cards and uncropped editorial photo links. Locations can link to several collections; collections can appear at several places without duplicate products. No standalone sales.
+- Locally hosted Natural Earth public-domain basemap; no map service, API key, tracking or map runtime dependency. Data-driven location tags; publish only confirmed places with tagged photography or a collection.
+- No confirmed location supplied yet; map initial state intentionally shows no pins. Owner confirmation of the first place unlocks actual geographic content. [Location workflow](LOCATION_WORKFLOW.md).
+
 ## Validation and outstanding blocker
-- 18/18 automated tests pass, including 10 public routes, identical product cards across both discovery paths, three direct photo links, exact aperture geometry, asset byte equality, studio/public separation, fixed layout, price-null basket protection and previous priced basket logic against archived examples. Source snapshot built locally from current GitHub files; old unused sample binary assets were not fetched for local visual testing. Original WebP/PNG Git blob hashes match local files.
+- 21/21 automated tests pass, including 11 public routes, identical product cards across both discovery paths, three direct photo links, exact aperture geometry, asset byte equality, studio/public separation, fixed layout, price-null basket protection, world map routes and fixture-based multi-place/portfolio-only routing, and previous priced basket logic against archived examples. Source snapshot built locally from current GitHub files; old unused sample binary assets were not fetched for local visual testing. Original WebP/PNG Git blob hashes match local files.
 - Browser acceptance was attempted using Playwright but the browser executable is missing; system Chromium is also absent and cloud browser cannot reach local loopback. Updated browser suite targets 1440/390/320 px and checks all routes, photographs, overflow and disabled purchasing. Actual desktop/mobile visual sign-off remains outstanding.
 - No commercial launch, payments, orders or DNS changes. Price, proof prints, production sizes, supplier and crop approval are outstanding.
 
 ## Highest-priority next action
-Review Woodland Gold at desktop and mobile sizes in the deployed preview, confirm mock-up crop policy and verify physical frame/print measurements. No feature expansion is necessary.
+Confirm the photographic location of Woodland Gold, then review the deployed preview on desktop and mobile. Crop policy and physical frame/print measurements remain production checks. No feature expansion is necessary.
 
 ## Commercial launch dependencies
 Approved crop and preview images, proof print/crop quality, actual outer-frame/print dimensions, supplier and payment provider, actual prices, authenticated catalogue/scene administration, customer policies, domain/DNS and trademark clearance. Repository is public: never commit private originals or customer data.

@@ -160,3 +160,47 @@ p{font-weight:400}
 .photographs{padding-top:8px}
 .layout-frame{background:#49382c;border:1px solid #49382c}
 @media(max-width:760px){.artwork-grid{grid-template-columns:1fr}.artwork-image{aspect-ratio:4/3}.photographs{padding-top:0}}
+
+/* Explore the World — an editorial route, deliberately subordinate to palette discovery. */
+.header-inner nav{display:flex;align-items:center;gap:22px}
+.world-home{padding:0 0 26px}
+.world-invitation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:20px}
+.world-invitation h2{font-size:1.1rem;letter-spacing:-.015em;margin-bottom:4px}
+.world-invitation p{font-size:.87rem}
+.world-invitation .text-link{display:inline-block}
+.world-mini{display:block;overflow:hidden;border-radius:2px}
+.world-mini img{width:100%;height:auto}
+.world-map{margin:24px 0}
+.world-map-image{position:relative;aspect-ratio:2/1;background:#f3efe7;border-radius:3px;isolation:isolate}
+.world-map-image>img{width:100%;height:100%;display:block}
+.world-map figcaption{margin-top:8px;color:var(--muted);font-size:.76rem}
+.world-pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;z-index:1;border-radius:50%}
+.pin-dot{height:15px;width:15px;border-radius:50%;background:#805022;border:2px solid #fff;box-shadow:0 0 0 1px #805022}
+.pin-name{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:5px 8px;font-size:.75rem;white-space:nowrap;border-radius:3px;pointer-events:none}
+.world-pin:hover,.world-pin:focus-visible{z-index:2}
+.world-pin:hover .pin-name,.world-pin:focus-visible .pin-name{display:block}
+.world-list-heading{margin:28px 0 12px}
+.location-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.location-card{display:flex;align-items:center;gap:14px;padding:12px;background:#fff;border:1px solid var(--line);min-height:70px}
+.location-card img{width:76px;height:66px;object-fit:contain;background:var(--linen)}
+.location-card>div{flex:1;min-width:0}
+.location-card h3{font-size:1.1rem}
+.location-card p{font-size:.8rem;margin-top:4px}
+.location-card:hover h3{text-decoration:underline}
+.world-location-block{margin-top:32px}
+.world-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.world-photo{min-width:0}
+.world-photo a{height:clamp(150px,25vw,360px);display:flex;justify-content:center;align-items:center;background:var(--linen);padding:8px}
+.world-photo img{height:100%;width:100%;object-fit:contain}
+.world-photo figcaption{font-size:.8rem;margin-top:5px;color:var(--muted)}
+.collection-places{font-size:.8rem;margin:0 0 12px}.collection-places a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ .header-inner nav{flex-direction:column;align-items:flex-end;gap:5px}
+ .header-inner nav a{padding:4px 0}
+ .world-invitation{grid-template-columns:minmax(0,1fr) minmax(0,102px);gap:12px}
+ .world-home{padding-bottom:20px}
+ .location-list{grid-template-columns:1fr}
+ .world-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .world-photo a{height:clamp(140px,45vw,270px)}
+}
+@media(max-width:350px){.world-invitation{grid-template-columns:1fr}.world-mini{max-width:160px}.world-photo-grid{grid-template-columns:1fr}.world-photo a{height:auto;aspect-ratio:4/3}}

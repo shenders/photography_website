@@ -67,3 +67,23 @@ test('real photo and scene files have exact formats and dimensions',async()=>{
  assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(b.readUInt32BE(16),1536);assert.equal(b.readUInt32BE(20),1024);
  assert.deepEqual(s.apertures.map(a=>[a.x*s.width,a.y*s.height,a.w*s.width,a.h*s.height]),[[424,249,120,174],[667,249,234,174],[1024,249,120,174]]);
 });
+
+test('location discovery joins photos and canonical collections across several places without duplicates',async()=>{
+ const {activeLocations,collectionsForLocation,photosForLocation,validLocationData,mapPosition}=await import('../src/model.mjs');
+ const places=[{id:'a',name:'A',latitude:50,longitude:1},{id:'b',name:'B',latitude:-40,longitude:170},{id:'c',name:'C',latitude:0,longitude:0},{id:'empty',name:'Empty',latitude:0,longitude:-10}];
+ const prints=[{id:'p1',locationIds:['a','b']},{id:'p2',locationIds:['a']},{id:'portfolio',locationIds:['c']}];
+ const collections=[{id:'set',locationIds:['a'],members:[{printId:'p1'},{printId:'p2'}]}];
+ const data={locations:places,prints,collections};
+ assert.ok(validLocationData(data));
+ assert.deepEqual(activeLocations(data).map(l=>l.id),['a','b','c']);
+ assert.deepEqual(collectionsForLocation(collections,prints,'a').map(c=>c.id),['set']);
+ assert.deepEqual(collectionsForLocation(collections,prints,'b').map(c=>c.id),['set']);
+ assert.deepEqual(collectionsForLocation(collections,prints,'c'),[]);
+ assert.deepEqual(photosForLocation(prints,'c').map(p=>p.id),['portfolio']);
+ assert.deepEqual(mapPosition({latitude:0,longitude:0}),{x:50,y:50});
+ assert.deepEqual(mapPosition({latitude:90,longitude:-180}),{x:0,y:0});
+ assert.deepEqual(mapPosition({latitude:-90,longitude:180}),{x:100,y:100});
+ assert.ok(!validLocationData({...data,locations:[{...places[0],latitude:91},...places.slice(1)]}));
+ assert.ok(!validLocationData({...data,prints:[{id:'p',locationIds:['unknown']}]}));
+ assert.ok(!validLocationData({...data,locations:[...places,places[0]]}));
+});

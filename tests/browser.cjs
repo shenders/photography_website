@@ -33,6 +33,13 @@ const base='http://127.0.0.1:4173';
     await open('/');await page.locator('#themes a[href="/themes/'+theme+'/"]').click();await page.waitForURL('**/themes/'+theme+'/');assert.equal(await page.locator('.collection-card').count(),1);await layout();
     await page.locator('.collection-card a').click();await page.waitForURL('**/collections/woodland-gold/');assert.equal(await page.locator('h1').innerText(),'Woodland Gold');
    }
+   await open('/');await page.locator('#world a.text-link').click();await page.waitForURL('**/world/');await layout();
+   assert.equal(await page.locator('h1').innerText(),'Explore the World');
+   const pins=await page.locator('.world-pin').count();
+   assert.equal(pins,await page.locator('.location-card').count());
+   const places=await page.locator('.world-pin').evaluateAll(links=>links.map(l=>l.getAttribute('href')));
+   for(const route of places){await open('/world/');await page.locator('.world-pin[href="'+route+'"]').click();await page.waitForURL('**'+route);await layout();assert.equal(await page.locator('#add-collection').count(),0)}
+   await open('/world/');await page.screenshot({path:'test-results/'+name+'-world.png',fullPage:true});
    await open('/basket/');assert.match(await page.locator('#basket-items').innerText(),/empty/);assert.ok(await page.locator('#checkout').isDisabled());
    await open('/prints/');assert.ok(page.url().endsWith('/spectrum/'));await layout();
    assert.deepEqual(errors,[]);await page.close();console.log(name+' passed');

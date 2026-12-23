@@ -8,8 +8,10 @@ execFileSync(process.execPath,['scripts/build.mjs']);
 execFileSync(process.execPath,['scripts/build.mjs','--studio']);
 async function walk(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())out.push(...await walk(p));else out.push(p)}return out}
 const files=await walk('dist'),pages=files.filter(p=>p.endsWith('index.html'));
-test('ten public pages with metadata and working internal links',async()=>{
- assert.equal(pages.length,10);
+test('public pages with metadata and working internal links',async()=>{
+ const {activeLocations}=await import('../src/model.mjs');
+ const catalogue=JSON.parse(await readFile('data/catalogue.json','utf8'));
+ assert.equal(pages.length,11+activeLocations(catalogue).length);
  for(const page of pages){
   const html=await readFile(page,'utf8');
   assert.match(html,/<h1>/);assert.match(html,/<meta name="description"/);assert.match(html,/noindex,nofollow/);
@@ -106,4 +108,25 @@ test('Woodland Gold is the only public product and original photographs are dire
  for(const colour of ['#D8AA45','#B87532','#777344','#A28C76','#49382C'])assert.ok(detail.includes(colour));
  assert.doesNotMatch(detail,/Add collection to basket|£|Golden Hour|Quiet Horizons/);
  assert.equal((detail.match(/class="aperture"/g)||[]).length,3);
+});
+
+test('world discovery follows themes and only publishes populated, tagged places',async()=>{
+ const data=JSON.parse(await readFile('data/catalogue.json','utf8'));
+ const {activeLocations,collectionsForLocation,photosForLocation}=await import('../src/model.mjs');
+ const home=await readFile('dist/index.html','utf8'),world=await readFile('dist/world/index.html','utf8');
+ assert.ok(home.indexOf('id="themes"')<home.indexOf('id="world"'));
+ assert.ok(home.indexOf('id="world"')<home.indexOf('class="section founder-section"'));
+ assert.match(world,/src="\/maps\/world.png"/);
+ assert.match(world,/Made with Natural Earth/);
+ assert.deepEqual(await readFile('dist/maps/world.png'),await readFile('public/maps/world.png'));
+ const active=activeLocations(data);
+ assert.equal((world.match(/class="world-pin"/g)||[]).length,active.length);
+ for(const place of active){
+  const url='/world/'+place.id+'/';assert.ok(world.includes('href="'+url+'"'));
+  const page=await readFile('dist'+url+'index.html','utf8');
+  for(const c of collectionsForLocation(data.collections,data.prints,place.id))assert.ok(page.includes('href="/collections/'+c.id+'/"'));
+  for(const p of photosForLocation(data.prints,place.id))assert.ok(page.includes('href="'+p.image+'"'));
+  assert.doesNotMatch(page,/Add collection to basket|name="size"/);
+ }
+ for(const place of data.locations??[])if(!active.includes(place))assert.ok(!pages.includes('dist/world/'+place.id+'/index.html'));
 });

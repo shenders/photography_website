@@ -38,3 +38,15 @@ export function basketTotal(items,collections){
  return normalizeBasket(items,collections).reduce((total,item)=>total+collections.find(c=>c.id===item.id).price*item.quantity,0);
 }
 
+
+// Places are editorial discovery tags, not a second product catalogue.
+export const hasLocation = (record,id) => Array.isArray(record.locationIds)&&record.locationIds.includes(id);
+export const photosForLocation = (prints,id) => prints.filter(p=>hasLocation(p,id));
+export const collectionsForLocation = (collections,prints,id) => collections.filter(c=>hasLocation(c,id)||c.members.some(m=>hasLocation(prints.find(p=>p.id===m.printId)??{},id)));
+export const activeLocations = ({locations=[],prints,collections}) => locations.filter(l=>photosForLocation(prints,l.id).length||collectionsForLocation(collections,prints,l.id).length);
+export const mapPosition = ({latitude,longitude}) => ({x:(longitude+180)/360*100,y:(90-latitude)/180*100});
+export function validLocationData({locations=[],prints,collections}){
+ const ids=locations.map(l=>l.id);
+ const tags=r=>r.locationIds===undefined||(Array.isArray(r.locationIds)&&new Set(r.locationIds).size===r.locationIds.length&&r.locationIds.every(id=>ids.includes(id)));
+ return new Set(ids).size===ids.length&&locations.every(l=>typeof l.id==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(l.id)&&typeof l.name==='string'&&l.name.trim()&&Number.isFinite(l.latitude)&&Math.abs(l.latitude)<=90&&Number.isFinite(l.longitude)&&Math.abs(l.longitude)<=180)&&[...prints,...collections].every(tags);
+}
