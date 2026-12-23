@@ -1,5 +1,5 @@
 # Project status — Spectraveller Studio
-Last updated: 22 December 2026
+Last updated: 23 December 2026
 
 ## Objective and definition of done
 Deliver a polished, mobile-first, non-transactional storefront for **fixed, framed photographic wall-art collections**, discovered primarily through palette and secondarily through theme. Customer chooses collection and quantity only. Commercial launch is separate (PRODUCT_SPEC.md).
@@ -39,8 +39,12 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 - Locally hosted Natural Earth public-domain basemap; no map service, API key, tracking or map runtime dependency. Data-driven location tags; publish only confirmed places with tagged photography or a collection.
 - No confirmed location supplied yet; map initial state intentionally shows no pins. Owner confirmation of the first place unlocks actual geographic content. [Location workflow](LOCATION_WORKFLOW.md).
 
+## Founder team reference — preview only (23 December 2026)
+- Added a discreet footer link to /team/, with Lucy, Julie, Albert, Jason, Rachel and Sophie, accurate role summaries, example questions and expandable ChatGPT activation prompts. All are explicitly AI personas, not employees. No commerce or brand presentation changes.
+- **Pre-release requirement:** set Cloudflare build command to `npm run build:without-team` (or pass `--hide-team` to the builder); both page and links are excluded. The flag and the clean rebuild are tested. Retain the AI profiles in Git.
+
 ## Validation and outstanding blocker
-- 21/21 automated tests pass, including 11 public routes, identical product cards across both discovery paths, three direct photo links, exact aperture geometry, asset byte equality, studio/public separation, fixed layout, price-null basket protection, world map routes and fixture-based multi-place/portfolio-only routing, and previous priced basket logic against archived examples. Source snapshot built locally from current GitHub files; old unused sample binary assets were not fetched for local visual testing. Original WebP/PNG Git blob hashes match local files.
+- 22/22 automated tests pass, including 12 public preview routes (11 without the team page), identical product cards across both discovery paths, three direct photo links, exact aperture geometry, asset byte equality, studio/public separation, fixed layout, price-null basket protection, world map routes, founder team reference and removal option, and fixture-based multi-place/portfolio-only routing, and previous priced basket logic against archived examples. Source snapshot built locally from current GitHub files; old unused sample binary assets were not fetched for local visual testing. Original WebP/PNG Git blob hashes match local files.
 - Browser acceptance was attempted using Playwright but the browser executable is missing; system Chromium is also absent and cloud browser cannot reach local loopback. Updated browser suite targets 1440/390/320 px and checks all routes, photographs, overflow and disabled purchasing. Actual desktop/mobile visual sign-off remains outstanding.
 - No commercial launch, payments, orders or DNS changes. Price, proof prints, production sizes, supplier and crop approval are outstanding.
 
@@ -48,4 +52,4 @@ Deliver a polished, mobile-first, non-transactional storefront for **fixed, fram
 Confirm the photographic location of Woodland Gold, then review the deployed preview on desktop and mobile. Crop policy and physical frame/print measurements remain production checks. No feature expansion is necessary.
 
 ## Commercial launch dependencies
-Approved crop and preview images, proof print/crop quality, actual outer-frame/print dimensions, supplier and payment provider, actual prices, authenticated catalogue/scene administration, customer policies, domain/DNS and trademark clearance. Repository is public: never commit private originals or customer data.
+Approved crop and preview images, proof print/crop quality, actual outer-frame/print dimensions, supplier and payment provider, actual prices, authenticated catalogue/scene administration, customer policies, domain/DNS and trademark clearance. Remove the preview team reference before commercial launch (see above). Repository is public: never commit private originals or customer data.

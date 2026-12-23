@@ -11,7 +11,7 @@ const files=await walk('dist'),pages=files.filter(p=>p.endsWith('index.html'));
 test('public pages with metadata and working internal links',async()=>{
  const {activeLocations}=await import('../src/model.mjs');
  const catalogue=JSON.parse(await readFile('data/catalogue.json','utf8'));
- assert.equal(pages.length,11+activeLocations(catalogue).length);
+ assert.equal(pages.length,12+activeLocations(catalogue).length);
  for(const page of pages){
   const html=await readFile(page,'utf8');
   assert.match(html,/<h1>/);assert.match(html,/<meta name="description"/);assert.match(html,/noindex,nofollow/);
@@ -129,4 +129,15 @@ test('world discovery follows themes and only publishes populated, tagged places
   assert.doesNotMatch(page,/Add collection to basket|name="size"/);
  }
  for(const place of data.locations??[])if(!active.includes(place))assert.ok(!pages.includes('dist/world/'+place.id+'/index.html'));
+});
+
+test('preview team reference lists all six AI profiles with activation prompts',async()=>{
+ const home=await readFile('dist/index.html','utf8'),page=await readFile('dist/team/index.html','utf8');
+ assert.match(home,/href="\/team\/">Meet the team/);
+ assert.match(page,/not real people or employees/);
+ assert.equal((page.match(/class="team-card"/g)||[]).length,6);
+ for(const name of ['Lucy','Julie','Albert','Jason','Rachel','Sophie']){
+  assert.match(page,new RegExp('<h2>'+name+'</h2>'));
+  assert.ok(page.includes('agents/'+name.toUpperCase()+'.md'));
+ }
 });

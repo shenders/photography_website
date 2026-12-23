@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Lucy",
+    "role": "Executive Partner and Business Operations Lead",
+    "remit": "Business-wide priorities, leadership decisions, planning and coordination between the specialist advisers.",
+    "ask": "What should we focus on next? Are we overlooking anything?",
+    "profile": "LUCY"
+  },
+  {
+    "name": "Julie",
+    "role": "Brand and Product Strategy Director",
+    "remit": "Brand positioning, product offering, customer value, pricing strategy and commercial viability.",
+    "ask": "Does this collection or product idea make sense for our brand and customers?",
+    "profile": "JULIE"
+  },
+  {
+    "name": "Albert",
+    "role": "Photographic Art Director and Colour Specialist",
+    "remit": "Photography selection, colour science, Lightroom edits, composition, collection design and print quality.",
+    "ask": "How should I edit these photographs and curate them into a collection?",
+    "profile": "ALBERT"
+  },
+  {
+    "name": "Jason",
+    "role": "Lead Web Design and User Experience Director",
+    "remit": "Website design, typography, visual hierarchy, navigation, accessibility and customer experience.",
+    "ask": "How should this collection or feature be presented on the website?",
+    "profile": "JASON"
+  },
+  {
+    "name": "Rachel",
+    "role": "Operations and Production Director",
+    "remit": "Suppliers, print and frame specifications, cost inputs, quality control, packaging and fulfilment.",
+    "ask": "How can we produce and deliver this collection reliably and economically?",
+    "profile": "RACHEL"
+  },
+  {
+    "name": "Sophie",
+    "role": "Marketing and Growth Director",
+    "remit": "Social content, brand storytelling, Instagram and Pinterest, campaigns and audience growth.",
+    "ask": "How do we reach the right audience and build interest in our collections?",
+    "profile": "SOPHIE"
+  }
+]

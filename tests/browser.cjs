@@ -40,6 +40,8 @@ const base='http://127.0.0.1:4173';
    const places=await page.locator('.world-pin').evaluateAll(links=>links.map(l=>l.getAttribute('href')));
    for(const route of places){await open('/world/');await page.locator('.world-pin[href="'+route+'"]').click();await page.waitForURL('**'+route);await layout();assert.equal(await page.locator('#add-collection').count(),0)}
    await open('/world/');await page.screenshot({path:'test-results/'+name+'-world.png',fullPage:true});
+   await open('/');await page.locator('a[href="/team/"]').click();await page.waitForURL('**/team/');await layout();
+   assert.equal(await page.locator('.team-card').count(),6);await page.locator('.team-card summary').first().click();assert.equal(await page.locator('.team-card details[open]').count(),1);
    await open('/basket/');assert.match(await page.locator('#basket-items').innerText(),/empty/);assert.ok(await page.locator('#checkout').isDisabled());
    await open('/prints/');assert.ok(page.url().endsWith('/spectrum/'));await layout();
    assert.deepEqual(errors,[]);await page.close();console.log(name+' passed');

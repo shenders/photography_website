@@ -21,6 +21,9 @@ The collection is the only sellable unit. Owner-defined print membership, print/
 ## Explore the World
 The local map uses Natural Earth land geography. Add owner-confirmed places and optional photograph/collection location tags in the catalogue; there is no separate product inventory. See [location workflow](docs/LOCATION_WORKFLOW.md).
 
+## Founder team reference (preview only)
+The website footer links to /team/ for the six AI advisers and their activation prompts. It is not a customer-facing staff directory. **Before commercial release, use `npm run build:without-team` as the Cloudflare build command** to omit both the page and every link to it. The AI profile files remain in the repository for internal project work.
+
 ## Local scene studio
 ```sh
 npm run dev:studio

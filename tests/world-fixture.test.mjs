@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,cp,readFile,writeFile,rm,mkdir} from 'node:fs/promises';
+import {mkdtemp,cp,readFile,writeFile,rm,mkdir,access} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-test('world build connects multiple locations to the same collection and supports editorial-only photography',async()=>{
+test('world build connects multiple locations to the same collection and supports editorial-only photography; release option omits team reference',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'spectra-world-'));
  try{
   for(const name of ['src','scripts','assets','public','data'])await cp(name,join(dir,name),{recursive:true});
@@ -25,5 +25,9 @@ test('world build connects multiple locations to the same collection and support
   }
   const portfolio=await read('world/fixture-photo/index.html');assert.match(portfolio,/Individual photographs are not available to purchase/);assert.doesNotMatch(portfolio,/collection-card|basket.*submit/);
   const product=await read('collections/woodland-gold/index.html');assert.match(product,/href="\/world\/fixture-one\//);assert.match(product,/href="\/world\/fixture-two\//);
+  execFileSync(process.execPath,['scripts/build.mjs','--hide-team'],{cwd:dir});
+  assert.doesNotMatch(await read('index.html'),/href="\/team\/"/);
+  assert.doesNotMatch(await read('about/index.html'),/href="\/team\/"/);
+  await assert.rejects(access(join(dir,'dist/team/index.html')));
  }finally{await rm(dir,{recursive:true,force:true})}
 });

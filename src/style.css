@@ -204,3 +204,18 @@ p{font-weight:400}
  .world-photo a{height:clamp(140px,45vw,270px)}
 }
 @media(max-width:350px){.world-invitation{grid-template-columns:1fr}.world-mini{max-width:160px}.world-photo-grid{grid-template-columns:1fr}.world-photo a{height:auto;aspect-ratio:4/3}}
+
+/* Temporary founder reference: deliberately outside the customer discovery hierarchy. */
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:flex-end}
+.team-preview-label{color:var(--muted);font-size:.7rem}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.team-card{border:1px solid var(--line);padding:22px;min-width:0;background:#fff}
+.team-card h2{font-size:1.4rem;margin:0 0 5px}
+.team-card p{font-size:.85rem;margin:0 0 10px}
+.team-card .team-role{color:var(--ink);font-weight:700;font-size:.85rem}
+.team-card .team-ask{margin-top:12px}
+.team-card details{border-top:1px solid var(--line);padding-top:8px}
+.team-card summary{cursor:pointer;color:var(--ink);font-size:.82rem;min-height:44px;display:list-item;padding:9px 0}
+.team-card summary:focus-visible{outline:3px solid #a06a28;outline-offset:3px}
+.team-card .team-prompt{background:var(--linen);padding:12px;margin:0;overflow-wrap:anywhere;user-select:text}
+@media(max-width:760px){.team-grid{grid-template-columns:1fr}.team-card{padding:17px}.footer-links{flex-direction:column;gap:8px;align-items:flex-end}}
